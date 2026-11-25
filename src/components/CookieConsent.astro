@@ -1,0 +1,89 @@
+---
+// Cookie consent banner + Google Analytics loader.
+// Nothing from Google loads, and no analytics cookie is set, until the visitor
+// clicks Accept. The choice is remembered in the browser; "Cookie settings" in
+// the footer reopens the banner.
+import { GA_MEASUREMENT_ID } from '../data/analytics';
+---
+
+<div
+  id="cookie-banner"
+  hidden
+  role="dialog"
+  aria-live="polite"
+  aria-label="Cookie consent"
+  class="fixed z-[90] left-4 right-4 bottom-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-[400px] rounded-2xl bg-[#0A0A0A] text-white p-5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]"
+>
+  <p class="font-display font-semibold text-[16px]">Cookies on this site</p>
+  <p class="mt-2 text-[13.5px] leading-[1.55] text-white/75">
+    I use Google Analytics cookies to see how many people visit and which pages they read. No
+    advertising, and nothing is set unless you accept.
+  </p>
+  <div class="mt-4 flex gap-2.5">
+    <button
+      type="button"
+      data-cookie-choice="granted"
+      class="inline-flex items-center h-10 px-5 rounded-full bg-accent text-white text-[14px] font-medium transition-colors duration-200 ease-smooth hover:bg-white hover:text-text-primary"
+    >
+      Accept
+    </button>
+    <button
+      type="button"
+      data-cookie-choice="denied"
+      class="inline-flex items-center h-10 px-5 rounded-full border border-white/35 text-white text-[14px] font-medium transition-colors duration-200 ease-smooth hover:border-white"
+    >
+      Decline
+    </button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID }}>
+  (() => {
+    const KEY = 'ns-cookie-consent';
+    const banner = document.getElementById('cookie-banner');
+    // "?cookie-preview" shows the banner for a design check even with no ID set.
+    const preview = new URLSearchParams(location.search).has('cookie-preview');
+    if (!banner || (!gaId && !preview)) return;
+
+    const read = () => {
+      try { return localStorage.getItem(KEY); } catch (_) { return null; }
+    };
+    const write = (value) => {
+      try { localStorage.setItem(KEY, value); } catch (_) {}
+    };
+
+    let loaded = false;
+    const loadAnalytics = () => {
+      if (loaded || !gaId) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.appendChild(s);
+    };
+
+    const choice = read();
+    if (choice === 'granted') loadAnalytics();
+    if (!choice || preview) banner.hidden = false;
+
+    banner.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-cookie-choice]');
+      if (!button) return;
+      const value = button.getAttribute('data-cookie-choice');
+      const before = read();
+      write(value);
+      banner.hidden = true;
+      if (value === 'granted') loadAnalytics();
+      // Withdrawing consent: reload so the already-loaded script stops running.
+      else if (before === 'granted') location.reload();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('[data-cookie-settings]')) banner.hidden = false;
+    });
+  })();
+</script>

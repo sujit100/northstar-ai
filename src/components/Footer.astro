@@ -1,4 +1,6 @@
 ---
+import { GA_MEASUREMENT_ID } from '../data/analytics';
+
 const year = new Date().getFullYear();
 ---
 
@@ -41,6 +43,11 @@ const year = new Date().getFullYear();
         </svg>
         <span>LinkedIn</span>
       </a>
+      {GA_MEASUREMENT_ID && (
+        <button type="button" data-cookie-settings class="link-quiet link-underline">
+          Cookie settings
+        </button>
+      )}
       <span>© {year}</span>
     </div>
   </div>
