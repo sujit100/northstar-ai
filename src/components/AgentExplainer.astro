@@ -1,0 +1,443 @@
+---
+// "What is an AI agent" explainer: one diagram (goal -> working loop -> finished
+// work) plus six plain-language things an agent can do. Pure CSS animation.
+import { lucideSvg } from '../lib/icon';
+
+const loopSteps = [
+  { label: 'Understand', note: 'Reads the request' },
+  { label: 'Plan', note: 'Breaks it into steps' },
+  { label: 'Act', note: 'Uses your tools' },
+  { label: 'Check', note: 'Reviews its own work' },
+];
+
+const worksWith = [
+  { icon: 'BookOpen', title: 'Your knowledge', text: 'Documents, policies, past emails and notes.' },
+  { icon: 'Plug', title: 'Your tools', text: 'Email, calendar, CRM, spreadsheets, help desk.' },
+  { icon: 'ShieldCheck', title: 'Your rules', text: 'What it may do alone and what needs your sign-off.' },
+];
+
+const results = ['Reply drafted in your voice', 'Meeting slot proposed', 'CRM record updated'];
+
+const abilities = [
+  { icon: 'FileText', title: 'Read and summarize', text: 'Long threads, contracts and reports turned into a short brief.' },
+  { icon: 'Search', title: 'Find the answer', text: 'Looks through your documents and shows where the answer came from.' },
+  { icon: 'Mail', title: 'Draft the reply', text: 'Emails, quotes and follow-ups written in your tone, ready to send.' },
+  { icon: 'RefreshCw', title: 'Update your systems', text: 'Moves data between tools so nobody types it twice.' },
+  { icon: 'CalendarCheck', title: 'Book and schedule', text: 'Offers times, books the slot and sends the confirmation.' },
+  { icon: 'BellRing', title: 'Watch and alert', text: 'Keeps an eye on inboxes and numbers, and flags what needs you.' },
+];
+---
+
+<section id="ai-agents" class="section-pad" aria-labelledby="ai-agents-heading">
+  <div class="container-page">
+    <div class="reveal">
+      <span class="label-eyebrow">AI agents, explained</span>
+    </div>
+
+    <h2
+      id="ai-agents-heading"
+      class="reveal mt-6 md:mt-8 heading-display text-[36px] sm:text-[46px] md:text-[56px] lg:text-[60px] tracking-tightest-3 max-w-[22ch]"
+    >
+      A chatbot answers. <span class="text-accent">An AI agent gets the work done.</span>
+    </h2>
+
+    <p class="reveal mt-6 md:mt-8 max-w-[62ch] text-[17px] md:text-[19px] body-secondary leading-[1.55]">
+      An AI agent is software you hand a goal to, not just a question. It works out the
+      steps, uses the tools your team already has, checks its own work, and comes back
+      to you when a decision is yours to make.
+    </p>
+
+    <div class="reveal ax-card mt-12 md:mt-16">
+      <div class="ax-flow">
+        <div class="ax-col">
+          <span class="ax-kicker">1 · You give it a goal</span>
+          <div class="ax-bubble">
+            <span class="ax-avatar" aria-hidden="true">You</span>
+            <p>“Reply to every new quote request within five minutes.”</p>
+          </div>
+          <p class="ax-caption">Plain English. No code, no prompts to memorize.</p>
+        </div>
+
+        <div class="ax-arrow" aria-hidden="true"><span></span></div>
+
+        <div class="ax-col ax-col-center">
+          <span class="ax-kicker">2 · The agent works through it</span>
+          <div class="ax-loop" role="img" aria-label="The agent repeats four steps: understand, plan, act, check">
+            <div class="ax-ring"></div>
+            <div class="ax-orbit"><i></i></div>
+            <div class="ax-core">
+              <span class="ax-core-icon" set:html={lucideSvg('Sparkles')} />
+              <strong>AI agent</strong>
+            </div>
+            {
+              loopSteps.map((step, i) => (
+                <div class={`ax-step ax-step-${i + 1}`}>
+                  <b>{step.label}</b>
+                  <small>{step.note}</small>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="ax-arrow" aria-hidden="true"><span></span></div>
+
+        <div class="ax-col">
+          <span class="ax-kicker">3 · You get finished work</span>
+          <ul class="ax-results">
+            {
+              results.map((r) => (
+                <li>
+                  <span class="ax-tick" set:html={lucideSvg('Check')} />
+                  {r}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="ax-approve">
+            <span set:html={lucideSvg('UserCheck')} />
+            You approve before anything is sent.
+          </p>
+        </div>
+      </div>
+
+      <div class="ax-works">
+        <span class="ax-works-label">What it works with</span>
+        <div class="ax-works-grid">
+          {
+            worksWith.map((w) => (
+              <div class="ax-works-item">
+                <span class="icon-accent-card" set:html={lucideSvg(w.icon)} />
+                <div>
+                  <b>{w.title}</b>
+                  <p>{w.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <h3 class="reveal mt-14 md:mt-20 font-display font-semibold text-[24px] md:text-[28px] tracking-tight">
+      What an agent can do for your team
+    </h3>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      {
+        abilities.map((a) => (
+          <div class="reveal border border-border-subtle rounded-2xl p-6 transition-colors duration-200 ease-smooth hover:border-border-hover">
+            <span class="icon-accent" set:html={lucideSvg(a.icon)} />
+            <h4 class="mt-4 font-display font-semibold text-[18px] tracking-tight">{a.title}</h4>
+            <p class="mt-2 text-[14.5px] body-secondary leading-[1.55]">{a.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .ax-card {
+    border: 1px solid rgba(10, 10, 10, 0.08);
+    border-radius: 24px;
+    background: linear-gradient(180deg, #fffaf6 0%, #ffffff 60%);
+    overflow: hidden;
+  }
+  .ax-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.25fr) 48px minmax(0, 1fr);
+    align-items: center;
+    padding: 40px 36px 36px;
+  }
+  .ax-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ax-col-center {
+    align-items: center;
+  }
+  .ax-kicker {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c2410c;
+  }
+  .ax-bubble {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid rgba(10, 10, 10, 0.1);
+    border-radius: 16px 16px 16px 4px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(10, 10, 10, 0.05);
+  }
+  .ax-bubble p {
+    font-size: 15.5px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .ax-avatar {
+    flex: 0 0 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #0a0a0a;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ax-caption {
+    font-size: 13.5px;
+    color: #6b6b6b;
+    line-height: 1.5;
+  }
+
+  /* connector arrows */
+  .ax-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ax-arrow span {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #c2410c 0 6px, transparent 6px 12px);
+    background-size: 24px 2px;
+    animation: ax-dash 1s linear infinite;
+  }
+  .ax-arrow span::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border-left: 8px solid #c2410c;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+  @keyframes ax-dash {
+    to {
+      background-position: 24px 0;
+    }
+  }
+
+  /* the loop */
+  .ax-loop {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    max-width: 100%;
+  }
+  .ax-ring {
+    position: absolute;
+    inset: 50px;
+    border-radius: 50%;
+    border: 2px dashed rgba(194, 65, 12, 0.35);
+  }
+  .ax-orbit {
+    position: absolute;
+    inset: 50px;
+    animation: ax-spin 8s linear infinite;
+  }
+  .ax-orbit i {
+    position: absolute;
+    top: -6px;
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #c2410c;
+    box-shadow: 0 0 0 5px rgba(194, 65, 12, 0.18);
+  }
+  @keyframes ax-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .ax-core {
+    position: absolute;
+    inset: 96px;
+    border-radius: 50%;
+    background: #0a0a0a;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: 0 16px 40px rgba(10, 10, 10, 0.22);
+  }
+  .ax-core strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .ax-core-icon :global(svg) {
+    width: 24px;
+    height: 24px;
+    stroke: #fb923c;
+    stroke-width: 1.75;
+  }
+  .ax-step {
+    position: absolute;
+    width: 124px;
+    padding: 8px 10px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid rgba(10, 10, 10, 0.12);
+    border-radius: 12px;
+    animation: ax-step-on 8s linear infinite;
+  }
+  .ax-step b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .ax-step small {
+    display: block;
+    font-size: 11.5px;
+    color: #6b6b6b;
+    line-height: 1.35;
+  }
+  /* corners, clockwise from top-left; delays keep each label lit as the dot passes */
+  .ax-step-1 { top: 32px; left: -4px; animation-delay: -2.1s; }
+  .ax-step-2 { top: 32px; left: 180px; animation-delay: -0.1s; }
+  .ax-step-3 { top: 216px; left: 180px; animation-delay: 1.9s; }
+  .ax-step-4 { top: 216px; left: -4px; animation-delay: 3.9s; }
+  @keyframes ax-step-on {
+    0%, 3% { border-color: rgba(10, 10, 10, 0.12); box-shadow: none; }
+    6%, 22% { border-color: #c2410c; box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.14); }
+    26%, 100% { border-color: rgba(10, 10, 10, 0.12); box-shadow: none; }
+  }
+
+  /* results */
+  .ax-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ax-results li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid rgba(10, 10, 10, 0.1);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+  .ax-tick {
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(194, 65, 12, 0.12);
+    display: grid;
+    place-items: center;
+  }
+  .ax-tick :global(svg) {
+    width: 13px;
+    height: 13px;
+    stroke: #c2410c;
+    stroke-width: 2.5;
+  }
+  .ax-approve {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #6b6b6b;
+  }
+  .ax-approve :global(svg) {
+    width: 16px;
+    height: 16px;
+    stroke: #c2410c;
+  }
+
+  /* works-with strip */
+  .ax-works {
+    border-top: 1px solid rgba(10, 10, 10, 0.07);
+    padding: 26px 36px 30px;
+    background: #fff;
+  }
+  .ax-works-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6b6b6b;
+  }
+  .ax-works-grid {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .ax-works-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .ax-works-item b {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .ax-works-item p {
+    margin-top: 2px;
+    font-size: 13.5px;
+    color: #6b6b6b;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1023px) {
+    .ax-flow {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 28px 20px;
+    }
+    .ax-arrow {
+      height: 40px;
+    }
+    .ax-arrow span {
+      width: 2px;
+      height: 100%;
+      background: repeating-linear-gradient(180deg, #c2410c 0 6px, transparent 6px 12px);
+      animation: none;
+    }
+    .ax-arrow span::after {
+      right: -4px;
+      top: auto;
+      bottom: -1px;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 8px solid #c2410c;
+      border-bottom: 0;
+    }
+    .ax-col-center {
+      align-items: center;
+    }
+    .ax-loop {
+      width: 300px;
+      height: 300px;
+    }
+    .ax-works {
+      padding: 22px 20px 26px;
+    }
+    .ax-works-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ax-orbit,
+    .ax-step,
+    .ax-arrow span {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,259 @@
+---
+// A deliberately simple picture of agent orchestration:
+// request -> lead agent -> three specialists in parallel -> you approve.
+import { lucideSvg } from '../lib/icon';
+
+const specialists = [
+  { icon: 'Search', name: 'Researcher', text: 'Pulls the facts from your documents and inbox.' },
+  { icon: 'PenLine', name: 'Writer', text: 'Drafts the brief, reply or report.' },
+  { icon: 'ListChecks', name: 'Checker', text: 'Reviews the draft against your rules.' },
+];
+
+const points = [
+  { title: 'Shared context', text: 'Every agent works from the same documents and history, so nothing gets lost between steps.' },
+  { title: 'Focused work, in parallel', text: 'Each specialist does one job well, at the same time as the others.' },
+  { title: 'A clear handoff to you', text: 'The team stops and asks before anything leaves the building.' },
+];
+---
+
+<section id="ai-teams" class="section-pad" aria-labelledby="ai-teams-heading">
+  <div class="container-page">
+    <div class="reveal">
+      <span class="label-eyebrow">A team behind your team</span>
+    </div>
+
+    <h2
+      id="ai-teams-heading"
+      class="reveal mt-6 md:mt-8 heading-display text-[36px] sm:text-[46px] md:text-[56px] lg:text-[60px] tracking-tightest-3 max-w-[20ch]"
+    >
+      One agent helps. <span class="text-accent">A coordinated team goes further.</span>
+    </h2>
+
+    <p class="reveal mt-6 md:mt-8 max-w-[62ch] text-[17px] md:text-[19px] body-secondary leading-[1.55]">
+      Bigger jobs are split between a few specialist agents. A lead agent hands out the
+      work, the specialists do their part side by side, and you approve the result.
+    </p>
+
+    <div
+      class="reveal at-card mt-12 md:mt-16"
+      role="img"
+      aria-label="A request goes to a lead agent, which splits it between a researcher, a writer and a checker. Their work comes back to you for approval."
+    >
+      <div class="at-node at-request">
+        <span class="at-kicker">The request</span>
+        <p class="at-quote">“Get me ready for Thursday’s customer kickoff.”</p>
+        <span class="at-meta">From Slack or email</span>
+      </div>
+
+      <div class="at-link" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,50 L100,50" /></svg>
+      </div>
+
+      <div class="at-node at-lead">
+        <span class="at-icon" set:html={lucideSvg('Sparkles')} />
+        <b>Lead agent</b>
+        <span class="at-lead-text">Splits the job and hands out the work</span>
+      </div>
+
+      <div class="at-link" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0,50 C55,50 45,16.67 100,16.67" />
+          <path d="M0,50 L100,50" />
+          <path d="M0,50 C55,50 45,83.33 100,83.33" />
+        </svg>
+      </div>
+
+      <div class="at-specialists">
+        {
+          specialists.map((s) => (
+            <div class="at-cell">
+              <div class="at-node at-spec">
+                <span class="icon-accent-card" set:html={lucideSvg(s.icon)} />
+                <div>
+                  <b>{s.name}</b>
+                  <p>{s.text}</p>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="at-link" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0,16.67 C55,16.67 45,50 100,50" />
+          <path d="M0,50 L100,50" />
+          <path d="M0,83.33 C55,83.33 45,50 100,50" />
+        </svg>
+      </div>
+
+      <div class="at-node at-you">
+        <span class="at-kicker">You approve</span>
+        <b>Kickoff brief, ready</b>
+        <span class="at-meta">Sources linked. Nothing sent without you.</span>
+      </div>
+    </div>
+
+    <div class="mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+      {
+        points.map((p, i) => (
+          <div class="reveal">
+            <span class="block text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-3 font-display font-semibold text-[20px] tracking-tight">{p.title}</h3>
+            <p class="mt-2 text-[15px] body-secondary leading-[1.55]">{p.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .at-card {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr) 44px minmax(0, 0.9fr) 64px minmax(0, 1.35fr) 64px minmax(0, 1fr);
+    align-items: stretch;
+    border: 1px solid rgba(10, 10, 10, 0.08);
+    border-radius: 24px;
+    background: linear-gradient(180deg, #fffaf6 0%, #ffffff 70%);
+    padding: 36px 32px;
+  }
+  .at-node {
+    background: #fff;
+    border: 1px solid rgba(10, 10, 10, 0.1);
+    border-radius: 16px;
+    padding: 16px;
+    align-self: center;
+  }
+  .at-node b {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .at-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c2410c;
+    margin-bottom: 8px;
+  }
+  .at-quote {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .at-meta {
+    display: block;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #6b6b6b;
+    line-height: 1.45;
+  }
+  .at-lead {
+    background: #0a0a0a;
+    border-color: #0a0a0a;
+    color: #fff;
+    text-align: center;
+    padding: 22px 14px;
+    box-shadow: 0 16px 40px rgba(10, 10, 10, 0.2);
+  }
+  .at-lead-text {
+    display: block;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.45;
+  }
+  .at-icon {
+    display: inline-grid;
+    place-items: center;
+    margin-bottom: 8px;
+  }
+  .at-icon :global(svg) {
+    width: 24px;
+    height: 24px;
+    stroke: #fb923c;
+    stroke-width: 1.75;
+  }
+  .at-specialists {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+  }
+  .at-cell {
+    display: flex;
+    align-items: center;
+    padding: 7px 0;
+  }
+  .at-spec {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px;
+  }
+  .at-spec p {
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: #6b6b6b;
+    line-height: 1.45;
+  }
+  .at-you {
+    border-color: #c2410c;
+    box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.1);
+  }
+
+  .at-link svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .at-link path {
+    fill: none;
+    stroke: #c2410c;
+    stroke-width: 1.75;
+    stroke-dasharray: 5 6;
+    vector-effect: non-scaling-stroke;
+    animation: at-flow 0.9s linear infinite;
+  }
+  @keyframes at-flow {
+    to {
+      stroke-dashoffset: -11;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .at-card {
+      grid-template-columns: 1fr;
+      padding: 22px 18px;
+    }
+    .at-link {
+      height: 30px;
+      display: flex;
+      justify-content: center;
+    }
+    .at-link svg {
+      display: none;
+    }
+    .at-link::before {
+      content: '';
+      width: 2px;
+      height: 100%;
+      background: repeating-linear-gradient(180deg, #c2410c 0 5px, transparent 5px 11px);
+    }
+    .at-specialists {
+      grid-template-rows: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .at-link path {
+      animation: none;
+    }
+  }
+</style>

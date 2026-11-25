@@ -1,0 +1,144 @@
+---
+// Interactive "Document Brain" demo: a document globe beside a sample chat.
+// The globe and chat are mounted by the vanilla scripts in /public/knowledge/.
+// Everything shown is scripted sample data; no company data is connected.
+---
+
+<section id="knowledge" class="section-pad nv-section" aria-labelledby="knowledge-heading">
+  <div class="container-page">
+    <div class="reveal">
+      <span class="label-eyebrow">The Document Brain</span>
+    </div>
+
+    <h2
+      id="knowledge-heading"
+      class="reveal mt-6 md:mt-8 heading-display text-[36px] sm:text-[46px] md:text-[56px] lg:text-[60px] tracking-tightest-3 max-w-[20ch]"
+    >
+      Your company’s knowledge. <span class="text-accent">Connected. Ready to work.</span>
+    </h2>
+
+    <p class="reveal mt-6 md:mt-8 max-w-[62ch] text-[17px] md:text-[19px] body-secondary leading-[1.55]">
+      PDFs, spreadsheets, playbooks, emails and research, joined into one connected
+      world of context. Explore it yourself, ask a question, or watch an AI teammate
+      put it to work.
+    </p>
+  </div>
+
+  <div class="nv-shell reveal" id="knowledge-workspace">
+    <div class="nv-shellbar">
+      <div>
+        <span class="nv-symbol">◇</span><strong>NORTHSTAR KNOWLEDGE</strong><span class="nv-divider">/</span><span>EXPLORER</span>
+      </div>
+      <div class="nv-controls">
+        <span class="nv-concept-tag"><i></i> INTERACTIVE CONCEPT</span>
+        <button id="nv-pause" class="nv-pause" type="button" aria-pressed="false">Ⅱ Pause motion</button>
+      </div>
+    </div>
+    <div class="nv-experience">
+      <div id="knowledge-globe" aria-label="Interactive document knowledge globe"></div>
+      <div id="knowledge-chat" aria-label="Chat with illustrative company knowledge"></div>
+    </div>
+    <div class="nv-shellfoot">
+      <div class="nv-filetypes">
+        <span><i class="nv-pdf">PDF</i> Reports</span>
+        <span><i class="nv-xls">XLS</i> Spreadsheets</span>
+        <span><i class="nv-doc">DOC</i> Documents</span>
+        <span><i class="nv-md">MD</i> Notes &amp; playbooks</span>
+        <span><i class="nv-email">@</i> Emails</span>
+      </div>
+      <span>Sample documents · No company data connected</span>
+    </div>
+  </div>
+
+  <div class="container-page">
+    <div class="nv-capabilities">
+      <div><b>01</b><span>Explore connected knowledge<small>Drag, orbit, and inspect the documents.</small></span></div>
+      <div><b>02</b><span>Ask in natural language<small>Answers linked back to the source.</small></span></div>
+      <div><b>03</b><span>Give agents shared context<small>Useful knowledge, carried into the work.</small></span></div>
+    </div>
+    <a href="/services/#service-documents" class="mt-10 inline-flex items-center gap-2 text-[14px] font-semibold text-accent link-quiet">
+      See the Document Brain service →
+    </a>
+  </div>
+</section>
+
+<script is:inline>
+  // Shared pause switch the globe and chat both listen to.
+  (() => {
+    let paused = false;
+    const pause = (value) => {
+      paused = !!value;
+      window.dispatchEvent(new CustomEvent('ns-motion', { detail: { paused } }));
+    };
+    window.NSMotion = { get paused() { return paused; }, pause };
+    const control = document.getElementById('nv-pause');
+    control.addEventListener('click', () => pause(!paused));
+    window.addEventListener('ns-motion', (event) => {
+      const isPaused = !!(event.detail && event.detail.paused);
+      control.setAttribute('aria-pressed', String(isPaused));
+      control.textContent = isPaused ? '▶ Resume motion' : 'Ⅱ Pause motion';
+    });
+  })();
+</script>
+<script is:inline src="/knowledge/knowledge-data.js"></script>
+<script is:inline src="/knowledge/knowledge-globe.js"></script>
+<script is:inline src="/knowledge/knowledge-chat.js"></script>
+
+<style is:global>
+  .nv-section { background: linear-gradient(#fbfaf8, #f3f4f1); }
+  .nv-controls { display: flex; align-items: center; gap: 18px; }
+  .nv-pause { font-size: 10px; background: #ffffff05; color: #91a6b0; border: 1px solid #ffffff12; border-radius: 6px; padding: 5px 8px; }
+  .nv-pause:hover { color: #d9e7eb; background: #ffffff0c; }
+  .nv-shell { width: min(1280px, calc(100% - 48px)); margin: 48px auto 0; border: 1px solid #2d343c; border-radius: 22px; overflow: hidden; box-shadow: 0 35px 80px #24342e16; background: #171c24; isolation: isolate; }
+  .nv-shellbar { height: 52px; background: #1c222b; border-bottom: 1px solid #ffffff0b; padding: 0 23px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #6d7e8d; font-size: 10px; letter-spacing: 0.08em; }
+  .nv-shellbar > div { display: flex; align-items: center; gap: 10px; }
+  .nv-shellbar strong { color: #c9d2d9; font-size: 10px; font-weight: 650; }
+  .nv-symbol { color: #fb923c; font-size: 21px; line-height: 1; }
+  .nv-divider { color: #44505d; padding: 0 2px; }
+  .nv-concept-tag { display: flex; align-items: center; gap: 7px; font-size: 8px; letter-spacing: 0.09em; color: #7b8e99; }
+  .nv-concept-tag i { width: 4px; height: 4px; border-radius: 50%; background: #7ca998; box-shadow: 0 0 8px #7ca99855; }
+  .nv-experience { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(365px, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; min-height: 650px; height: 650px; }
+  #knowledge-globe, #knowledge-chat { min-width: 0; position: relative; }
+  #knowledge-chat { border-left: 1px solid #ffffff0d; background: #fff; }
+  .nv-experience > #knowledge-chat { height: 650px; min-height: 0; overflow: hidden; }
+  .nv-experience .kg-root { border: 0; border-radius: 0; box-shadow: none; }
+  .nv-experience .kc-shell { border: 0; border-radius: 0; box-shadow: none; min-height: 0; height: 650px; max-height: 650px; }
+  .nv-experience .kc-conversation { height: 0; min-height: 0; max-height: none; flex: 1 1 0; overflow: auto; }
+  .nv-experience .kc-shell .kc-top { padding-top: 19px; }
+  .nv-shellfoot { padding: 16px 22px; background: #1c222b; border-top: 1px solid #ffffff0b; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 8px; color: #7b8d98; }
+  .nv-filetypes { display: flex; gap: 17px; flex-wrap: wrap; }
+  .nv-filetypes > span { display: flex; align-items: center; gap: 6px; font-size: 9px; color: #9cabb5; }
+  .nv-filetypes i { font-style: normal; font-size: 7px; font-weight: 700; border: 1px solid #ffffff15; border-radius: 3px; min-width: 23px; height: 17px; display: grid; place-items: center; background: #ffffff05; }
+  .nv-pdf { color: #df9a87; } .nv-xls { color: #8fb8a6; } .nv-doc { color: #93abcf; } .nv-md { color: #afa0cf; } .nv-email { color: #d1b38b; }
+  .nv-capabilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; margin-top: 40px; }
+  .nv-capabilities > div { display: flex; align-items: start; gap: 13px; }
+  .nv-capabilities b { font-size: 12px; font-weight: 600; color: #c2410c; padding-top: 3px; letter-spacing: 0.1em; }
+  .nv-capabilities span { font-size: 15px; font-weight: 600; color: #0a0a0a; }
+  .nv-capabilities small { display: block; font-size: 13.5px; font-weight: 400; color: #6b6b6b; margin-top: 4px; }
+
+  @media (max-width: 1000px) {
+    .nv-experience { grid-template-columns: minmax(0, 1.3fr) minmax(335px, 1fr); }
+    .nv-shellfoot { align-items: start; }
+    .nv-shellfoot > span { max-width: 150px; line-height: 1.6; }
+    .nv-filetypes { gap: 10px; }
+  }
+  @media (max-width: 780px) {
+    .nv-controls .nv-concept-tag { display: none; }
+    .nv-controls { gap: 0; }
+    .nv-pause { font-size: 9px; }
+    .nv-shell { width: calc(100% - 28px); border-radius: 16px; margin-top: 32px; }
+    .nv-shellbar { padding: 0 14px; height: 46px; }
+    .nv-shellbar strong { font-size: 9px; }
+    .nv-shellbar > div { gap: 7px; }
+    .nv-shellbar > div > span:last-child { display: none; }
+    .nv-divider { display: none; }
+    .nv-experience { grid-template-columns: 1fr; grid-template-rows: auto auto; min-height: 0; height: auto; }
+    .nv-experience .kc-shell { height: 650px; min-height: 650px; }
+    #knowledge-chat { border-left: 0; border-top: 1px solid #303641; }
+    .nv-shellfoot { flex-direction: column; gap: 12px; padding: 16px; }
+    .nv-shellfoot > span { max-width: none; }
+    .nv-filetypes { gap: 10px 13px; }
+    .nv-filetypes > span { font-size: 8px; }
+    .nv-capabilities { grid-template-columns: 1fr; gap: 21px; margin-top: 27px; }
+  }
+</style>
