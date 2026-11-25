@@ -1,10 +1,31 @@
 export const bio = {
-  paragraphs: [
-    "In the last few years I've spent every working day inside the engine rooms of some of the world's most consequential consumer technology companies, learning what it actually takes to ship AI that millions of people use. Most of that time has been at TikTok and Amazon, where AI was never a slide in a deck. It was a system you had to make work on Monday morning, at scale, for real customers.",
-    "At TikTok, I led complex consumer-facing AI product launches and built out the global programs that helped scale TikTok Shop into one of the world's leading discovery-commerce platforms. More than one million sellers now run their businesses on it. Operating at that scale teaches you a particular kind of discipline — what is signal versus what is noise, where AI actually moves the needle versus where it just looks impressive in a demo, and how to ship intelligent systems that improve outcomes for buyer and seller alike, every single day.",
-    "Before TikTok, I spent years at Amazon building the kind of operational backbone the rest of the world only ever sees as a fast box on a doorstep. I worked deep inside the operational beast — the fulfillment, planning, and decisioning systems that move billions of items a year — designing AI-powered solutions that quietly carry an enormous amount of work. That's where I learned to treat AI as plumbing, not theater: build it once, build it right, and it earns its keep for years.",
-    "Now I'm taking everything I learned operating at that scale and bringing it to growing businesses. The truth I saw first-hand inside both companies is simple. AI is not a buzzword anymore. Used well, it makes a real, measurable dent in the top and bottom line — faster customer response, lower operating cost, sharper decisions, and more capacity for the work that actually grows the business. The same playbook the giants quietly run on works for almost any business; most owners just don't have someone in the room who's actually built it. That's where I come in.",
+  lead: 'I built AI inside TikTok and Amazon. Now I help businesses find where it truly fits.',
+  mission: [
+    "AI is a generational technology. It will not stay inside the companies that invented it; it will change how every business works. Its true value is knowledge transformation: taking what a business already knows, in its documents, its conversations and its people's heads, and turning it into something everyone can use.",
+    'That value only counts if everyone gets something out of it: the owner, the team doing the work, and the customer on the other end. Technology that helps a few people and confuses the rest has not done its job.',
+    "And AI is not relevant everywhere. Some problems need a better process, not a model. So my mission is to really understand where AI agents and frontier AI models fit a business's needs, and where they don't, before anything gets built. Sometimes the most useful answer I can give is “not here”.",
   ],
+  previousWork: [
+    {
+      where: 'TikTok',
+      paragraphs: [
+        'At TikTok I built AI chatbots and advertising programs that touched millions of consumers, and led consumer-facing AI product launches along with the global programs that helped scale TikTok Shop into a marketplace of more than one million sellers.',
+        'On the customer side, that meant AI workflows that hand a support agent the full context of a request the moment it arrives and suggest the next best action, backed by a knowledge base strong enough to trust.',
+      ],
+      meaning:
+        'At that scale, one small improvement to a conversation is repeated millions of times. I learned how people really talk to AI, what earns their trust, and what quietly loses it.',
+    },
+    {
+      where: 'Amazon',
+      paragraphs: [
+        'At Amazon I built AI to make the supply chain fast. I worked inside the fulfillment, planning and decisioning systems that move billions of items a year, the machinery the rest of the world only sees as a box on a doorstep.',
+        'The AI I designed there takes on work no team could do by hand, and takes time out of the steps between an order and its delivery.',
+      ],
+      meaning:
+        "In a supply chain, AI has no audience to impress: the order arrives sooner or it doesn't. It taught me to treat AI as plumbing, not theater. Build it once, build it right, and it earns its keep for years.",
+    },
+  ],
+  headshot: '/sujit-mohanty-headshot.jpg',
   linkedinUrl: 'https://www.linkedin.com/in/sujitkmohanty/',
   linkedinLabel: 'View on LinkedIn',
   // Save the LinkedIn profile photo at public/sujit-mohanty.jpg.
@@ -12,5 +33,5 @@ export const bio = {
   // shows when this string is empty. Set to '' to revert to the "S" placeholder.
   photo: '/sujit-mohanty.jpg',
   initial: 'S',
-  headline: 'Bringing big-tech AI playbooks to growing businesses · ex-TikTok, ex-Amazon',
+  headline: 'Helping businesses find where AI truly fits · ex-TikTok, ex-Amazon',
 };

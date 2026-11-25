@@ -45,9 +45,9 @@ export const navItems: NavItem[] = [
     label: 'About',
     href: '/about/',
     children: [
-      { label: 'Background', href: '/about/#background' },
-      { label: 'Approach', href: '/#approach' },
-      { label: 'Press and Speaking', href: '/about/#press' },
+      { label: 'Mission', href: '/about/#mission' },
+      { label: 'Previous Work', href: '/about/#previous-work' },
+      { label: 'Engagements', href: '/about/#engagements' },
     ],
   },
 ];

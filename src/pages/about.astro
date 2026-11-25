@@ -2,150 +2,230 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import LinkedInCard from '../components/LinkedInCard.astro';
-import Engagement from '../components/Engagement.astro';
 import { bio } from '../data/bio';
-import { pressFeatures } from '../data/press';
+import { speaking } from '../data/speaking';
 
 const title = 'About · Northstar AI Consulting';
 const description =
-  "Sujit Mohanty's background — a decade shipping AI products at TikTok and Amazon, now bringing that playbook to growing businesses.";
+  'Sujit Mohanty built AI inside TikTok and Amazon. Now he helps businesses find where AI agents and frontier models truly fit.';
+
+// A short prompt with a consultation button, shown after each section.
+const nudges = {
+  mission: 'Not sure where AI fits in your business?',
+  work: 'Want this experience applied to your business?',
+  engagements: 'Would rather talk it through in person?',
+};
 ---
 
 <Layout title={title} description={description}>
   <Nav />
 
-  <main class="pt-28 md:pt-36 pb-24 md:pb-32">
-    {/* ============ Background ============ */}
-    <section id="background" class="container-page" aria-labelledby="about-heading">
-      <div class="reveal">
-        <span class="label-eyebrow">About</span>
-      </div>
-
-      <div class="mt-6 md:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 lg:gap-20 items-start">
-        <div class="lg:col-span-7">
+  <main class="pt-24 md:pt-32">
+    <div class="container-page">
+      {/* ============ Intro ============ */}
+      <section id="background" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center pb-10 md:pb-12" aria-labelledby="about-heading">
+        <div>
           <h1
             id="about-heading"
-            class="reveal heading-display text-[40px] sm:text-[52px] md:text-[64px] lg:text-[72px] tracking-tightest-3"
+            class="reveal heading-display text-[40px] sm:text-[52px] md:text-[60px] tracking-tightest-3"
           >
-            Hi, I'm
-            <span class="block text-accent">Sujit Mohanty.</span>
+            Hi, I'm <span class="text-accent">Sujit Mohanty.</span>
           </h1>
+          <p class="reveal mt-5 max-w-[40ch] text-[19px] md:text-[21px] leading-[1.45] text-[#3F3F46]">
+            {bio.lead}
+          </p>
+          <div class="reveal mt-7 flex flex-wrap items-center gap-3">
+            <a href="/book/" class="btn-primary">Book a free consultation</a>
+            <a
+              href={bio.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 text-[15px] font-medium rounded-full border border-border-hover text-text-primary transition-colors duration-200 ease-smooth hover:border-text-primary"
+            >
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-[4px] bg-[#0A66C2] text-white font-bold text-[10px]" aria-hidden="true">in</span>
+              {bio.linkedinLabel}
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          </div>
+        </div>
+        <img
+          src={bio.headshot}
+          alt="Sujit Mohanty"
+          width="160"
+          height="160"
+          class="reveal order-first md:order-none w-28 h-28 md:w-40 md:h-40 rounded-full object-cover"
+        />
+      </section>
 
-          <div class="reveal mt-10 md:mt-14 max-w-[60ch] space-y-6">
+      {/* ============ My mission ============ */}
+      <section id="mission" class="about-row" aria-labelledby="mission-label">
+        <h2 id="mission-label" class="about-label reveal">My mission</h2>
+        <div>
+          <div class="reveal space-y-4 max-w-[66ch]">
+            {bio.mission.map((p) => <p class="text-[17.5px] md:text-[19px] leading-[1.6] text-[#18181B]">{p}</p>)}
+          </div>
+          <div class="about-nudge reveal">
+            <span>{nudges.mission}</span>
+            <a href="/book/">Book a free consultation</a>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ Previous work ============ */}
+      <section id="previous-work" class="about-row" aria-labelledby="work-label">
+        <h2 id="work-label" class="about-label reveal">Previous work</h2>
+        <div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-11">
             {
-              bio.paragraphs.map((p, idx) => (
-                <p
-                  class={
-                    idx === 0
-                      ? 'body-text text-[18px] md:text-[20px] leading-[1.55]'
-                      : 'body-secondary text-[16px] md:text-[17px] leading-[1.7]'
-                  }
-                >
-                  {p}
-                </p>
+              bio.previousWork.map((job) => (
+                <div class="reveal">
+                  <h3 class="font-display font-semibold text-[28px] tracking-tight">{job.where}</h3>
+                  <div class="mt-3 space-y-3.5 text-[16.5px] leading-[1.65] text-[#27272A]">
+                    {job.paragraphs.map((p) => <p>{p}</p>)}
+                    <p>
+                      <strong class="font-semibold text-text-primary">What it means for you.</strong> {job.meaning}
+                    </p>
+                  </div>
+                </div>
               ))
             }
           </div>
+          <div class="about-nudge reveal">
+            <span>{nudges.work}</span>
+            <a href="/book/">Book a free consultation</a>
+          </div>
         </div>
+      </section>
 
-        <div class="lg:col-span-5">
-          <LinkedInCard />
+      {/* ============ Engagements ============ */}
+      <section id="engagements" class="about-row" aria-labelledby="engagements-label">
+        <h2 id="engagements-label" class="about-label reveal">Engagements</h2>
+        <div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
+            {
+              speaking.map((item) => (
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="reveal group block">
+                  <div class={`relative aspect-[16/9] overflow-hidden rounded-[10px] border border-border-subtle ${item.kind === 'video' ? 'bg-white' : 'bg-[#0A0A0A]'}`}>
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt ?? ''}
+                      loading="lazy"
+                      class={`absolute inset-0 w-full h-full ${item.kind === 'video' ? 'object-contain' : 'object-cover'} transition-transform duration-500 ease-smooth group-hover:scale-[1.02]`}
+                    />
+                    {item.kind === 'video' ? (
+                      <>
+                        <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
+                          <span class="grid place-items-center w-14 h-14 rounded-full bg-[#00B2FF] text-white shadow-[0_8px_24px_rgba(0,0,0,0.3)] transition-colors duration-200 ease-smooth group-hover:bg-accent">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 ml-0.5"><path d="M8 5.5v13l11-6.5z" /></svg>
+                          </span>
+                        </span>
+                        <div class="absolute inset-x-0 bottom-0 flex items-center gap-3 px-4 pt-8 pb-3 text-white text-[12px] font-medium tabular-nums bg-gradient-to-t from-black/75 to-transparent" aria-hidden="true">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 shrink-0"><path d="M8 5.5v13l11-6.5z" /></svg>
+                          <span>00:00</span>
+                          <span class="relative flex-1 h-1 rounded-full bg-white/35"><span class="absolute -top-1 left-0 w-3 h-3 rounded-full bg-white"></span></span>
+                          <span>{item.duration}</span>
+                        </div>
+                      </>
+                    ) : (
+                      <span class="absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-[7px] bg-[#0A66C2] text-white font-bold text-[16px] shadow-[0_4px_14px_rgba(0,0,0,0.35)]" aria-hidden="true">in</span>
+                    )}
+                  </div>
+                  <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary">
+                    {item.label} · {item.host} · {item.date}
+                  </p>
+                  <h3 class="mt-1.5 font-display font-semibold text-[18px] md:text-[19px] leading-[1.25] tracking-tight">{item.title}</h3>
+                  <p class="mt-1.5 text-[14.5px] leading-[1.55] text-[#3F3F46]">{item.summary}</p>
+                  <span class="mt-2.5 inline-block text-[14px] font-semibold text-accent border-b-[1.5px] border-accent/40 group-hover:border-accent">
+                    {item.cta}<span class="sr-only"> (opens in new tab)</span>
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+          <div class="about-nudge reveal">
+            <span>{nudges.engagements}</span>
+            <a href="/book/">Book a free consultation</a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    {/* ============ Approach (mirrors home page) ============ */}
-    <Engagement />
-
-    {/* ============ Press and Speaking ============ */}
-    <section
-      id="press"
-      class="container-page mt-24 md:mt-32"
-      aria-labelledby="press-heading"
-    >
-      <div class="reveal">
-        <span class="label-eyebrow">Press and Speaking</span>
-      </div>
-
-      <h2
-        id="press-heading"
-        class="reveal mt-5 md:mt-6 heading-display text-[28px] sm:text-[34px] md:text-[40px] tracking-tightest-3 max-w-[28ch]"
-      >
-        A short trail of features I've shipped.
-      </h2>
-
-      <div class="mt-10 md:mt-14 space-y-6 md:space-y-8">
-        {
-          pressFeatures.map((p) => (
-            <article class="reveal rounded-[12px] border border-border-subtle bg-surface overflow-hidden grid grid-cols-1 md:grid-cols-[5fr_7fr] transition-colors duration-200 ease-smooth hover:border-border-hover">
-              <div class="relative aspect-[16/9] md:aspect-auto md:h-full md:min-h-[280px] bg-[#F4EFE7] min-h-[220px]">
-                <img
-                  src={p.image}
-                  alt={p.imageAlt}
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                  class="absolute inset-0 w-full h-full object-contain p-4 md:p-6"
-                />
-              </div>
-
-              <div class="p-7 md:p-9 lg:p-10 flex flex-col">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-text-secondary">
-                  <span class="text-accent">Feature launch</span>
-                  <span class="text-divider" aria-hidden="true">·</span>
-                  {p.publicationUrl ? (
-                    <a
-                      href={p.publicationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-text-secondary link-quiet link-underline inline-flex items-center gap-1"
-                    >
-                      {p.publication}
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="w-2.5 h-2.5"
-                        aria-hidden="true"
-                      >
-                        <path d="M7 17 17 7" />
-                        <path d="M8 7h9v9" />
-                      </svg>
-                      <span class="sr-only">(opens in new tab)</span>
-                    </a>
-                  ) : (
-                    <span>{p.publication}</span>
-                  )}
-                  <span class="text-divider" aria-hidden="true">·</span>
-                  <span>{p.date}</span>
-                </div>
-
-                <h3 class="mt-5 font-display font-semibold text-[22px] md:text-[26px] leading-[1.2] tracking-tight text-text-primary">
-                  {p.title}
-                </h3>
-
-                <p class="mt-3 body-text text-[15.5px] leading-[1.6]">
-                  {p.summary}
-                </p>
-
-                <blockquote class="mt-6 pl-4 border-l-2 border-accent/40 text-[14.5px] body-secondary leading-[1.65]">
-                  <span aria-hidden="true">“</span>{p.excerpt}<span aria-hidden="true">”</span>
-                </blockquote>
-
-                <p class="mt-auto pt-6 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-text-secondary">
-                  {p.feature}
-                </p>
-              </div>
-            </article>
-          ))
-        }
+    {/* ============ Closing call ============ */}
+    <section class="bg-[#0A0A0A] text-white mt-4" aria-labelledby="about-cta-heading">
+      <div class="container-page py-12 md:py-14">
+        <h2 id="about-cta-heading" class="reveal font-display font-semibold text-[30px] md:text-[38px] leading-[1.05] tracking-tightest-2 max-w-[22ch]">
+          Let's find out where AI fits in your business.
+        </h2>
+        <p class="reveal mt-3 max-w-[56ch] text-[16.5px] leading-[1.6] text-white/75">
+          A first conversation about your business, with a clear view of where AI helps and where it doesn't.
+        </p>
+        <div class="reveal mt-6 flex flex-wrap gap-3">
+          <a href="/book/" class="inline-flex items-center px-6 py-3.5 text-[15px] font-medium rounded-full bg-accent text-white transition-colors duration-200 ease-smooth hover:bg-white hover:text-text-primary">Book a free consultation</a>
+          <a href="/quick-brief/" class="inline-flex items-center px-6 py-3.5 text-[15px] font-medium rounded-full border border-white/35 text-white transition-colors duration-200 ease-smooth hover:border-white">Send a quick brief</a>
+        </div>
       </div>
     </section>
   </main>
 
   <Footer />
 </Layout>
+
+<style>
+  .about-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 32px 0;
+    border-top: 1px solid rgba(10, 10, 10, 0.12);
+    scroll-margin-top: 80px;
+  }
+  .about-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c2410c;
+    padding-top: 6px;
+  }
+  .about-nudge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-top: 28px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #fff6ef;
+    border: 1px solid rgba(194, 65, 12, 0.22);
+  }
+  .about-nudge span {
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 16.5px;
+    letter-spacing: -0.01em;
+  }
+  .about-nudge a {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #0a0a0a;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+  }
+  .about-nudge a:hover {
+    background: #c2410c;
+  }
+  @media (min-width: 1024px) {
+    .about-row {
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      padding: 40px 0;
+    }
+  }
+</style>
