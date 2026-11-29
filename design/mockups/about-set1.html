@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About page — full-page concepts, first set</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#dededa;color:#0a0a0a;padding:28px 28px 90px;line-height:1.5}
+h1.pg{font:600 26px "Inter Tight";letter-spacing:-.02em}
+.pgsub{color:#57606a;font-size:15px;margin:6px 0 30px;max-width:95ch}
+.opt{margin-bottom:56px}
+.opt>h2{font:600 19px "Inter Tight";margin-bottom:3px}.opt>h2 b{color:#c2410c}
+.opt>p{font-size:14px;color:#57606a;margin-bottom:12px;max-width:100ch}
+.frame{border:1px solid rgba(10,10,10,.16);border-radius:16px;overflow:hidden;background:#fff;max-width:1240px;box-shadow:0 20px 50px -30px rgba(0,0,0,.4)}
+.nav{height:52px;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:13px}
+.nav b{font:700 16px "Inter Tight";display:flex;gap:8px;align-items:center}.nav b img{width:22px}
+.nav span i{font-style:normal;margin-left:22px;opacity:.9}.nav .cta{background:#c2410c;border-radius:999px;padding:7px 13px;margin-left:22px}
+.d{font-family:"Inter Tight",sans-serif;letter-spacing:-.035em;font-weight:600}
+.acc{color:#c2410c}.or{color:#fb923c}
+.eb{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#6b6b6b}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14.5px;font-weight:500;background:#0a0a0a;color:#fff;white-space:nowrap}
+.btn.g{background:transparent;color:inherit;border:1px solid currentColor;opacity:.85}.btn.o{background:#c2410c}
+.in{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#0a66c2;color:#fff;font-weight:700;font-size:10px;font-style:normal}
+img{display:block}.hs{border-radius:50%;object-fit:cover}
+.th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#fff;border-radius:12px}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th.c img{object-fit:contain}
+.th .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#00b2ff;display:grid;place-items:center;color:#fff;font-size:15px;padding-left:3px}
+.th .li{position:absolute;top:10px;right:10px;width:30px;height:30px;font-size:14px;border-radius:6px}
+.E{padding:64px 72px}
+.E .hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;border-bottom:2px solid #0a0a0a;padding-bottom:36px}
+.E h3{font-size:84px;line-height:.95}
+.E .lead{font:600 26px/1.22 "Inter Tight";letter-spacing:-.02em;max-width:30ch;margin-top:26px}
+.E .two{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(10,10,10,.15)}
+.E .two>div{padding:38px 40px 38px 0}.E .two>div+div{padding-left:40px;border-left:1px solid rgba(10,10,10,.15)}
+.E .two .n{font:700 15px "Inter Tight";color:#c2410c;letter-spacing:.1em}
+.E .two .k{font-size:46px;line-height:1;margin-top:14px}
+.E .two p{font-size:17px;color:#3f3f46;margin-top:14px;max-width:34ch}
+.E .sec{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:38px 0;border-bottom:1px solid rgba(10,10,10,.15)}
+.E .sec>h4{font:600 26px "Inter Tight";letter-spacing:-.02em}
+.E .media{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:center;padding:14px 0}
+.E .media+.media{border-top:1px solid rgba(10,10,10,.1)}
+.E .media b{font:600 21px/1.2 "Inter Tight";display:block;margin:6px 0 4px}.E .media p{font-size:14.5px;color:#57606a}
+.E ol{list-style:none;padding:0;columns:2;column-gap:40px}
+.E ol li{padding:11px 0;border-bottom:1px solid rgba(10,10,10,.1);font:600 18px "Inter Tight";break-inside:avoid;display:flex;gap:14px}
+.E ol li span{color:#c2410c;font-size:13px;padding-top:4px}
+.E .end{padding-top:40px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.E .end .d{font-size:40px;line-height:1.05;max-width:18ch}
+.Bn{background:#efefec;padding:22px;display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.Bn .c{background:#fff;border-radius:22px;padding:28px;border:1px solid rgba(10,10,10,.07);overflow:hidden;position:relative}
+.Bn .intro{grid-column:span 8;padding:40px;background:radial-gradient(ellipse 60% 90% at 100% 0,rgba(194,65,12,.17),transparent 60%),#fff}
+.Bn .intro h3{font-size:62px;line-height:.98;margin-top:14px}
+.Bn .intro p{font-size:18px;color:#3f3f46;max-width:44ch;margin-top:18px}
+.Bn .me{grid-column:span 4;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.Bn .me b{font:600 22px "Inter Tight";margin-top:14px}.Bn .me p{font-size:14px;color:#57606a;margin:6px 0 16px}
+.Bn .co{grid-column:span 4}.Bn .co .k{font-size:32px;line-height:1.05;margin-top:38px}.Bn .co p{font-size:15px;color:#57606a;margin-top:10px}
+.Bn .co .tag{position:absolute;top:26px;right:26px;width:40px;height:40px;border-radius:12px;background:rgba(194,65,12,.1);color:#c2410c;display:grid;place-items:center;font:700 16px "Inter Tight"}
+.Bn .blk{background:#0a0a0a;color:#fff;border-color:#0a0a0a}.Bn .blk p{color:rgba(255,255,255,.72)}.Bn .blk .eb{color:rgba(255,255,255,.55)}.Bn .blk .tag{background:rgba(251,146,60,.2);color:#fb923c}
+.Bn .ms{grid-column:span 12;padding:40px 44px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:start}
+.Bn .ms .d{font-size:30px;line-height:1.05;margin-top:12px}.Bn .ms p{font-size:19px;line-height:1.55;color:#27272a}
+.Bn .sp{grid-column:span 6;padding:14px 14px 22px}.Bn .sp .tx{padding:16px 14px 0}.Bn .sp b{font:600 20px/1.2 "Inter Tight";display:block;margin-top:6px}.Bn .sp p{font-size:14px;color:#57606a;margin-top:5px}
+.Bn .sv{grid-column:span 7}.Bn .sv h4{font:600 26px "Inter Tight";letter-spacing:-.02em;margin:8px 0 18px}
+.Bn .chips{display:flex;flex-wrap:wrap;gap:9px}.Bn .chips span{border:1px solid rgba(10,10,10,.14);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:500}
+.Bn .go{grid-column:span 5;background:#c2410c;color:#fff;border-color:#c2410c;display:flex;flex-direction:column;justify-content:space-between}
+.Bn .go .d{font-size:34px;line-height:1.05}.Bn .go .btn{background:#fff;color:#0a0a0a;align-self:flex-start;margin-top:22px}
+.Dk{background:#0a0a0a;color:#fff}
+.Dk .hero{padding:70px 72px 60px;background:radial-gradient(ellipse 50% 80% at 100% 0,rgba(194,65,12,.55),transparent 60%);display:grid;grid-template-columns:1fr 200px;gap:40px;align-items:center}
+.Dk h3{font-size:72px;line-height:.98;margin-top:14px}
+.Dk .hero p{font-size:19px;color:rgba(255,255,255,.75);max-width:48ch;margin-top:20px}
+.Dk .eb{color:rgba(255,255,255,.55)}
+.Dk .split{display:grid;grid-template-columns:1fr 1fr}
+.Dk .split>div{padding:54px 72px;position:relative;overflow:hidden;min-height:280px}
+.Dk .split>div:first-child{background:#141414}.Dk .split>div:last-child{background:#1c1c1c}
+.Dk .ghost{position:absolute;right:-10px;bottom:-34px;font:700 150px/1 "Inter Tight";letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.1)}
+.Dk .split .k{font-size:40px;line-height:1.02;margin-top:16px;max-width:12ch;position:relative}
+.Dk .split p{font-size:16px;color:rgba(255,255,255,.72);margin-top:14px;max-width:34ch;position:relative}
+.Dk .ms{padding:60px 72px;display:grid;grid-template-columns:260px 1fr;gap:44px;border-top:1px solid rgba(255,255,255,.12)}
+.Dk .ms .d{font-size:38px;line-height:1.02;margin-top:12px}.Dk .ms p{font-size:20px;line-height:1.55;color:rgba(255,255,255,.82)}
+.Dk .light{background:#f6f6f4;color:#0a0a0a;padding:54px 72px}.Dk .light .eb{color:#6b6b6b}
+.Dk .light h4{font:600 34px "Inter Tight";letter-spacing:-.03em;margin:8px 0 24px}
+.Dk .feat{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+.Dk .feat .card{background:#fff;border-radius:18px;padding:14px 14px 20px;border:1px solid rgba(10,10,10,.08)}
+.Dk .feat b{font:600 20px/1.2 "Inter Tight";display:block;margin:14px 6px 4px}.Dk .feat p{font-size:14px;color:#57606a;margin:0 6px}
+.Dk .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:54px 72px}
+.Dk .pr>div{padding:0 28px;border-left:1px solid rgba(255,255,255,.14)}.Dk .pr>div:first-child{padding-left:0;border:0}
+.Dk .pr .n{font:700 44px/1 "Inter Tight";color:#fb923c;letter-spacing:-.04em}.Dk .pr b{display:block;font:600 19px "Inter Tight";margin-top:12px}.Dk .pr p{font-size:14.5px;color:rgba(255,255,255,.7);margin-top:6px}
+.Dk .end{margin:0 72px 60px;border-radius:22px;background:#c2410c;padding:40px 44px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.Dk .end .d{font-size:36px;line-height:1.05;max-width:20ch}.Dk .end .btn{background:#fff;color:#0a0a0a}
+.Sb{display:grid;grid-template-columns:330px 1fr;background:#f6f6f4}
+.Sb aside{background:#0a0a0a;color:#fff;padding:44px 34px;background-image:radial-gradient(ellipse 120% 40% at 0 0,rgba(194,65,12,.5),transparent 70%)}
+.Sb aside .hs{border:3px solid #fff}
+.Sb aside h3{font-size:36px;line-height:1;margin-top:22px}
+.Sb aside p{font-size:14.5px;color:rgba(255,255,255,.75);margin-top:12px}
+.Sb aside .btn{width:100%;justify-content:center;margin-top:12px}.Sb aside .btn.o{margin-top:26px}
+.Sb aside .list{margin-top:30px;border-top:1px solid rgba(255,255,255,.16)}
+.Sb aside .list div{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:13.5px;display:flex;justify-content:space-between;gap:12px}
+.Sb aside .list span{color:rgba(255,255,255,.55)}
+.Sb main{padding:44px 48px}
+.Sb main>.d{font-size:44px;line-height:1.04;max-width:20ch}
+.Sb main>p.m{font-size:17.5px;line-height:1.6;color:#27272a;max-width:70ch}
+.Sb .blockt{margin:34px 0 14px;display:flex;align-items:center;gap:12px}.Sb .blockt:after{content:"";flex:1;height:1px;background:rgba(10,10,10,.14)}
+.Sb .built{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.Sb .built>div{background:#fff;border:1px solid rgba(10,10,10,.09);border-radius:16px;padding:22px}
+.Sb .built .k{font-size:26px;line-height:1.06;margin-top:10px}.Sb .built p{font-size:14.5px;color:#57606a;margin-top:8px}
+.Sb .stage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.Sb .stage>div{background:#fff;border:1px solid rgba(10,10,10,.09);border-radius:16px;padding:10px 10px 16px}
+.Sb .stage b{font:600 17px/1.2 "Inter Tight";display:block;margin:12px 6px 2px}.Sb .stage p{font-size:13px;color:#57606a;margin:0 6px}
+.Sb .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.Sb .svc span{background:#fff;border:1px solid rgba(10,10,10,.09);border-radius:12px;padding:13px 14px;font:600 14.5px "Inter Tight"}
+.Sb .svc span i{font-style:normal;color:#c2410c;font-size:11px;display:block;margin-bottom:4px;letter-spacing:.1em}
+</style></head><body>
+<h1 class="pg">About page — four full-page concepts</h1>
+<p class="pgsub">Each concept shows the whole page: intro, what you built at TikTok and Amazon, your mission, speaking, services and the closing call.</p>
+
+<div class="opt"><h2><b>1</b> · Editorial</h2><p>White page, very large type, thin rules instead of cards. Reads like a magazine profile.</p>
+<div class="frame"><div class="nav"><b><img src="../../public/northstar-logo.svg" alt="">Northstar AI Consulting</b><span><i>Services</i><i>Insights</i><i>About</i><i class="cta">Book a Call</i></span></div>
+<div class="E">
+ <div class="hero"><div><span class="eb">About</span><h3 class="d" style="margin-top:14px">Sujit<br><span class="acc">Mohanty.</span></h3><p class="lead">I built AI inside TikTok and Amazon. Now I help businesses find where it truly fits.</p></div>
+  <div style="text-align:right"><img class="hs" src="../../public/sujit-mohanty-headshot.jpg" width="150" height="150" alt="" style="margin-left:auto"><div style="margin-top:18px;display:flex;gap:8px"><span class="btn">Book a free consultation</span></div></div></div>
+ <div class="two">
+  <div><span class="n">TIKTOK</span><div class="k d">AI chatbots and advertising programs</div><p>Touched millions of consumers. It showed me how people really talk to AI, what earns their trust, and how a small improvement compounds across millions of conversations.</p></div>
+  <div><span class="n">AMAZON</span><div class="k d">AI that made the supply chain fast</div><p>There, AI has no audience to impress: the order arrives sooner or it doesn’t. It taught me to judge AI by the outcome, not the demo.</p></div>
+ </div>
+ <div class="sec"><h4>My mission</h4><p style="font:500 22px/1.45 'Inter Tight';letter-spacing:-.01em;max-width:46ch">AI is a generational technology, and its true value is knowledge transformation: taking what a business already knows and putting it to work. That value only counts if everyone can get something out of it. And AI is not relevant everywhere. So my mission is to understand where AI agents and frontier AI models really fit a business’s needs, and where they don’t, before anything gets built.</p></div>
+ <div class="sec"><h4>On stage</h4><div>
+  <div class="media"><div class="th c"><img src="../../public/speaking/cx-network-session.jpg" alt=""><span class="pl">▶</span></div><div><span class="eb">Conference talk · CX Network</span><b>How AI is changing customer experience in the contact center</b><p>A 31-minute session. Watch the session</p></div></div>
+  <div class="media"><div class="th"><img src="../../public/speaking/ccw-las-vegas-panel.jpg" alt=""><span class="in li">in</span></div><div><span class="eb">Panel speaker · Customer Contact Week</span><b>On stage at CCW Las Vegas</b><p>Panels on the future of customer experience and agentic workflows.</p></div></div>
+ </div></div>
+ <div class="sec"><h4>What I help with</h4><ol><li><span>01</span>The Workflow Automator</li><li><span>02</span>The Insight Engine</li><li><span>03</span>The Document Brain</li><li><span>04</span>The Always-On Front Desk</li><li><span>05</span>Inbox Autopilot</li><li><span>06</span>Future-Proof Your Service</li></ol></div>
+ <div class="end"><div class="d">Let's find the first workflow <span class="acc">worth automating.</span></div><span class="btn o">Book a free consultation</span></div>
+</div></div></div>
+
+<div class="opt"><h2><b>2</b> · Bento grid</h2><p>The whole page is one grid of rounded cards on grey, mixing white, black and orange tiles. Dense, modern, nothing blank.</p>
+<div class="frame"><div class="nav"><b><img src="../../public/northstar-logo.svg" alt="">Northstar AI Consulting</b><span><i>Services</i><i>Insights</i><i>About</i><i class="cta">Book a Call</i></span></div>
+<div class="Bn">
+ <div class="c intro"><span class="eb">About</span><h3 class="d">Hi, I'm <span class="acc">Sujit Mohanty.</span></h3><p>I built AI inside TikTok and Amazon, where it had to work at scale for real customers. Now I help businesses find where it truly fits.</p><div style="margin-top:24px;display:flex;gap:10px"><span class="btn">Book a free consultation</span><span class="btn g">Send a quick brief</span></div></div>
+ <div class="c me"><img class="hs" src="../../public/sujit-mohanty-headshot.jpg" width="130" height="130" alt=""><b>Sujit Mohanty</b><p>Founder, Northstar AI Consulting</p><span class="btn" style="background:#0a66c2"><i class="in" style="background:#fff;color:#0a66c2">in</i>View on LinkedIn</span></div>
+ <div class="c co"><span class="eb">TikTok</span><span class="tag">01</span><div class="k d">AI chatbots and advertising programs</div><p>Touched millions of consumers. It showed me how people really talk to AI, what earns their trust, and how a small improvement compounds across millions of conversations.</p></div>
+ <div class="c co"><span class="eb">Amazon</span><span class="tag">02</span><div class="k d">AI that made the supply chain fast</div><p>There, AI has no audience to impress: the order arrives sooner or it doesn’t. It taught me to judge AI by the outcome, not the demo.</p></div>
+ <div class="c co blk"><span class="eb">Northstar</span><span class="tag">03</span><div class="k d">AI where it <span class="or">truly fits</span></div><p>Understanding where AI agents and frontier models belong in your business, and where they don’t.</p></div>
+ <div class="c ms"><div><span class="eb">My mission</span><div class="d">AI where it <span class="acc">truly fits.</span></div></div><p>AI is a generational technology, and its true value is knowledge transformation: taking what a business already knows and putting it to work. That value only counts if everyone can get something out of it. And AI is not relevant everywhere. So my mission is to understand where AI agents and frontier AI models really fit a business’s needs, and where they don’t, before anything gets built.</p></div>
+ <div class="c sp"><div class="th c"><img src="../../public/speaking/cx-network-session.jpg" alt=""><span class="pl">▶</span></div><div class="tx"><span class="eb">Conference talk · CX Network</span><b>How AI is changing customer experience in the contact center</b><p>31-minute session</p></div></div>
+ <div class="c sp"><div class="th"><img src="../../public/speaking/ccw-las-vegas-panel.jpg" alt=""><span class="in li">in</span></div><div class="tx"><span class="eb">Panel speaker · Customer Contact Week</span><b>On stage at CCW Las Vegas</b><p>The world's largest customer contact event</p></div></div>
+ <div class="c sv"><span class="eb">What I help with</span><h4>Six ways I put that to work</h4><div class="chips"><span>Workflow Automator</span><span>Insight Engine</span><span>Document Brain</span><span>Always-On Front Desk</span><span>Inbox Autopilot</span><span>Future-Proof Your Service</span></div></div>
+ <div class="c go"><div class="d">Let's find the first workflow worth automating.</div><span class="btn">Book a free consultation</span></div>
+</div></div></div>
+
+<div class="opt"><h2><b>3</b> · Dark story</h2><p>A black page that continues from the header, with one light band for speaking. TikTok and Amazon get two large side-by-side panels with oversized outline lettering.</p>
+<div class="frame"><div class="nav"><b><img src="../../public/northstar-logo.svg" alt="">Northstar AI Consulting</b><span><i>Services</i><i>Insights</i><i>About</i><i class="cta">Book a Call</i></span></div>
+<div class="Dk">
+ <div class="hero"><div><span class="eb">About</span><h3 class="d">Hi, I'm<br><span class="or">Sujit Mohanty.</span></h3><p>I built AI inside TikTok and Amazon, where it was never a slide in a deck. Now I help businesses find where it truly fits.</p><div style="margin-top:26px;display:flex;gap:10px"><span class="btn o">Book a free consultation</span><span class="btn g"><i class="in">in</i>View on LinkedIn</span></div></div><img class="hs" src="../../public/sujit-mohanty-headshot.jpg" width="200" height="200" alt="" style="border:3px solid #fff"></div>
+ <div class="split">
+  <div><span class="eb">At TikTok</span><div class="k d">AI chatbots and advertising programs</div><p>Touched millions of consumers. It showed me how people really talk to AI, what earns their trust, and how a small improvement compounds across millions of conversations.</p><span class="ghost">TikTok</span></div>
+  <div><span class="eb">At Amazon</span><div class="k d">AI that made the supply chain fast</div><p>There, AI has no audience to impress: the order arrives sooner or it doesn’t. It taught me to judge AI by the outcome, not the demo.</p><span class="ghost">Amazon</span></div>
+ </div>
+ <div class="ms"><div><span class="eb">My mission</span><div class="d">AI where it <span class="or">truly fits.</span></div></div><p>AI is a generational technology, and its true value is knowledge transformation: taking what a business already knows and putting it to work. That value only counts if everyone can get something out of it. And AI is not relevant everywhere. So my mission is to understand where AI agents and frontier AI models really fit a business’s needs, and where they don’t, before anything gets built.</p></div>
+ <div class="light"><span class="eb">Speaking</span><h4>On stage.</h4><div class="feat">
+  <div class="card"><div class="th c"><img src="../../public/speaking/cx-network-session.jpg" alt=""><span class="pl">▶</span></div><b>How AI is changing customer experience in the contact center</b><p>Conference talk · CX Network · 31 minutes</p></div>
+  <div class="card"><div class="th"><img src="../../public/speaking/ccw-las-vegas-panel.jpg" alt=""><span class="in li">in</span></div><b>On stage at CCW Las Vegas</b><p>Panel speaker · Customer Contact Week</p></div>
+ </div></div>
+ <div class="pr"><div><div class="n">01</div><b>Fit first</b><p>I start by asking whether AI belongs in the workflow at all.</p></div><div><div class="n">02</div><b>Your knowledge at the center</b><p>The value comes from what your business already knows.</p></div><div><div class="n">03</div><b>Value for everyone</b><p>Built so the whole team gets something out of it.</p></div></div>
+ <div class="end"><div class="d">Let's find the first workflow worth automating.</div><span class="btn">Book a free consultation</span></div>
+</div></div></div>
+
+<div class="opt"><h2><b>4</b> · Profile sidebar</h2><p>A black panel on the left holds your headshot, name, quick facts and buttons and stays in view as the visitor scrolls. Everything else sits in tidy blocks on the right.</p>
+<div class="frame"><div class="nav"><b><img src="../../public/northstar-logo.svg" alt="">Northstar AI Consulting</b><span><i>Services</i><i>Insights</i><i>About</i><i class="cta">Book a Call</i></span></div>
+<div class="Sb">
+ <aside><img class="hs" src="../../public/sujit-mohanty-headshot.jpg" width="124" height="124" alt=""><h3 class="d">Sujit<br>Mohanty</h3><p>Founder, Northstar AI Consulting. Helping businesses find where AI truly fits.</p>
+  <div class="list"><div><span>Before</span>TikTok · Amazon</div><div><span>Focus</span>AI agents and automation</div><div><span>Approach</span>Fit first, then build</div></div>
+  <span class="btn o">Book a free consultation</span><span class="btn g"><i class="in">in</i>View on LinkedIn</span></aside>
+ <main><span class="eb">About</span><div class="d" style="margin-top:10px">I built AI inside TikTok and Amazon. Now I help businesses find <span class="acc">where it truly fits.</span></div>
+  <div class="blockt"><span class="eb">My mission</span></div>
+  <p class="m">AI is a generational technology, and its true value is knowledge transformation: taking what a business already knows and putting it to work. That value only counts if everyone can get something out of it. And AI is not relevant everywhere. So my mission is to understand where AI agents and frontier AI models really fit a business’s needs, and where they don’t, before anything gets built.</p>
+  <div class="blockt"><span class="eb">What I built</span></div>
+  <div class="built"><div><span class="eb">TikTok</span><div class="k d">AI chatbots and advertising programs</div><p>Touched millions of consumers. It showed me how people really talk to AI, what earns their trust, and how a small improvement compounds across millions of conversations.</p></div><div><span class="eb">Amazon</span><div class="k d">AI that made the supply chain fast</div><p>There, AI has no audience to impress: the order arrives sooner or it doesn’t. It taught me to judge AI by the outcome, not the demo.</p></div></div>
+  <div class="blockt"><span class="eb">On stage</span></div>
+  <div class="stage"><div><div class="th c"><img src="../../public/speaking/cx-network-session.jpg" alt=""><span class="pl">▶</span></div><b>How AI is changing customer experience</b><p>CX Network · 31-minute session</p></div><div><div class="th"><img src="../../public/speaking/ccw-las-vegas-panel.jpg" alt=""><span class="in li">in</span></div><b>On stage at CCW Las Vegas</b><p>Customer Contact Week · Panel speaker</p></div></div>
+  <div class="blockt"><span class="eb">What I help with</span></div>
+  <div class="svc"><span><i>01</i>Workflow Automator</span><span><i>02</i>Insight Engine</span><span><i>03</i>Document Brain</span><span><i>04</i>Always-On Front Desk</span><span><i>05</i>Inbox Autopilot</span><span><i>06</i>Future-Proof Your Service</span></div>
+ </main>
+</div></div></div>
+<script>(function(){var o=new URLSearchParams(location.search).get('only');if(o===null)return;var n=+o;document.querySelectorAll('.opt').forEach(function(e,i){if(i!==n)e.style.display='none';else{e.style.margin='0';[].forEach.call(e.children,function(c){if(!c.classList.contains('frame'))c.style.display='none';else{c.style.maxWidth='none';c.style.borderRadius='0';c.style.border='0'}})}});document.querySelectorAll('h1.pg,.pgsub').forEach(function(e){e.style.display='none'});document.body.style.padding='0';document.body.style.background='#fff';function r(){parent.postMessage({gal:location.pathname.split('/').pop()+'?'+o,h:document.documentElement.scrollHeight},'*')}addEventListener('load',r);setTimeout(r,800);setTimeout(r,2500)})();</script></body></html>

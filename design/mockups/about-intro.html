@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About page — intro-only ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e9e9e6;color:#0a0a0a;padding:28px 28px 80px;line-height:1.5}
+h1.pg{font:600 26px "Inter Tight";letter-spacing:-.02em}
+.pgsub{color:#6b6b6b;font-size:15px;margin:6px 0 28px;max-width:90ch}
+.opt{margin-bottom:44px}
+.opt>h2{font:600 18px "Inter Tight";margin-bottom:3px}.opt>h2 b{color:#c2410c}
+.opt>p{font-size:14px;color:#6b6b6b;margin-bottom:12px;max-width:95ch}
+.frame{border:1px solid rgba(10,10,10,.14);border-radius:16px;overflow:hidden;background:#fff;max-width:1240px}
+.d{font-family:"Inter Tight",sans-serif;letter-spacing:-.03em}
+.acc{color:#c2410c}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#6b6b6b}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;background:#0a0a0a;color:#fff}
+.btn.ghost{background:#fff;color:#0a0a0a;border:1px solid rgba(10,10,10,.2)}
+.btn.or{background:#c2410c}
+.in{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#0a66c2;color:#fff;font-weight:700;font-size:10px}
+img.hs{border-radius:50%;object-fit:cover;display:block}
+.A{padding:56px 56px 48px;background:radial-gradient(ellipse 50% 70% at 95% 0,rgba(194,65,12,.16),transparent 62%),#f6f6f4}
+.A .top{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.A h3{font-size:60px;line-height:1;font-weight:600;margin-top:16px}
+.A .lead{font:600 25px/1.22 "Inter Tight";letter-spacing:-.02em;margin-top:24px;max-width:30ch}
+.A .who{display:flex;align-items:center;gap:14px;margin-top:26px}
+.A .ledger{background:#fff;border:1px solid rgba(10,10,10,.1);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(10,10,10,.3)}
+.A .row{padding:24px 26px;border-top:1px solid rgba(10,10,10,.08)}.A .row:first-child{border-top:0}
+.A .row .co{display:flex;justify-content:space-between;align-items:baseline}
+.A .row .co b{font:600 22px "Inter Tight"}
+.A .row .big{font:700 38px/1 "Inter Tight";letter-spacing:-.04em;margin-top:14px}
+.A .row p{font-size:14.5px;color:#57606a;margin-top:6px}
+.A .row.now{background:#fff6ef}
+.B{padding:60px 56px 52px;text-align:center;background:linear-gradient(#fff,#f6f6f4)}
+.B img.hs{margin:0 auto;border:4px solid #fff;box-shadow:0 0 0 1.5px rgba(194,65,12,.5),0 16px 40px -14px rgba(10,10,10,.4)}
+.B h3{font-size:58px;line-height:1;font-weight:600;margin-top:22px}
+.B .lead{font-size:18px;color:#57606a;max-width:58ch;margin:18px auto 0}
+.B .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;text-align:left}
+.B .tile{border-radius:20px;padding:26px;border:1px solid rgba(10,10,10,.1);background:#fff;position:relative;overflow:hidden}
+.B .tile .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(194,65,12,.1);color:#c2410c}
+.B .tile .ic svg{width:22px;height:22px}
+.B .tile .k{font:700 30px/1.05 "Inter Tight";letter-spacing:-.035em;margin-top:22px}
+.B .tile p{font-size:14.5px;color:#57606a;margin-top:10px}
+.B .tile .co{position:absolute;top:28px;right:26px}
+.B .tile.dark{background:#0a0a0a;color:#fff;border-color:#0a0a0a}.B .tile.dark p{color:rgba(255,255,255,.72)}.B .tile.dark .ic{background:rgba(251,146,60,.18);color:#fb923c}.B .tile.dark .eyebrow{color:rgba(255,255,255,.6)}
+.C .hero{padding:56px 56px 44px;color:#fff;background:radial-gradient(ellipse 50% 90% at 100% 0,rgba(194,65,12,.55),transparent 60%),#0a0a0a;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.C .hero img.hs{border:3px solid rgba(255,255,255,.9)}
+.C .hero .eyebrow{color:rgba(255,255,255,.6)}
+.C h3{font-size:54px;line-height:1.02;font-weight:600;margin-top:10px}
+.C .lead{font-size:18px;color:rgba(255,255,255,.78);max-width:60ch;margin-top:14px}
+.C .strip{display:grid;grid-template-columns:repeat(3,1fr);background:#fff}
+.C .cell{padding:30px 34px;border-left:1px solid rgba(10,10,10,.08)}.C .cell:first-child{border-left:0}
+.C .cell .n{font:700 52px/1 "Inter Tight";letter-spacing:-.05em;color:#c2410c}
+.C .cell .t{font:600 17px "Inter Tight";margin-top:12px}
+.C .cell p{font-size:14px;color:#57606a;margin-top:4px}
+.C .cell .eyebrow{display:block;margin-bottom:14px}
+.D{padding:52px 56px;background:#f6f6f4;display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start}
+.D .card{background:#fff;border:1px solid rgba(10,10,10,.1);border-radius:20px;padding:26px;text-align:center}
+.D .card img.hs{margin:0 auto}
+.D .card b{display:block;font:600 22px "Inter Tight";margin-top:14px}
+.D .card p{font-size:14px;color:#57606a;margin-top:6px}
+.D .card .btn{width:100%;justify-content:center;gap:9px;margin-top:18px;background:#0a66c2}
+.D .card .btn .in{background:#fff;color:#0a66c2}
+.D h3{font-size:46px;line-height:1.04;font-weight:600;max-width:17ch}
+.D .tl{margin-top:30px;position:relative;padding-left:34px}
+.D .tl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(#0a0a0a,#c2410c)}
+.D .st{position:relative;padding:0 0 26px}
+.D .st:before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:#0a0a0a;box-shadow:0 0 0 4px #f6f6f4}
+.D .st.now:before{background:#c2410c}
+.D .st .co{font:600 24px "Inter Tight"}
+.D .st p{font-size:15.5px;color:#3f3f46;margin-top:4px;max-width:52ch}
+.D .pill{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid rgba(194,65,12,.35);font-size:13px;font-weight:600;color:#9a3412}
+.D .pill i{width:7px;height:7px;border-radius:50%;background:#c2410c}
+</style></head><body>
+<h1 class="pg">About page — intro-only ideas</h1>
+<p class="pgsub">The earliest set: only the top of the page and how your track record is shown. These still use the older wording, including the 1M+ and $100M+ figures in option C.</p>
+
+<div class="opt"><h2><b>A</b> · Split intro with an "experience ledger"</h2>
+<p>Text on the left, a stacked card on the right with one row per company. The big line in each row is the outcome, not a statistic.</p>
+<div class="frame"><div class="A"><div class="top">
+ <div><span class="eyebrow">About</span><h3 class="d">Hi, I'm<br><span class="acc">Sujit Mohanty.</span></h3>
+ <p class="lead">I built AI inside TikTok and Amazon, where it had to work on Monday morning, at scale, for real customers.</p>
+ <div class="who"><img class="hs" src="../../public/sujit-mohanty-headshot.jpg" width="56" height="56" alt=""><span class="btn">Book a free consultation</span><span class="btn ghost"><span class="in">in</span>&nbsp; View on LinkedIn</span></div></div>
+ <div class="ledger">
+  <div class="row"><div class="co"><b>TikTok</b><span class="eyebrow">AI chatbots · Advertising</span></div><div class="big">Millions of consumers</div><p>reached by the AI chatbots and advertising programs I built.</p></div>
+  <div class="row"><div class="co"><b>Amazon</b><span class="eyebrow">Supply chain AI</span></div><div class="big">A faster supply chain</div><p>AI that speeds up how orders are planned, moved and delivered.</p></div>
+  <div class="row now"><div class="co"><b>Northstar</b><span class="eyebrow">Now</span></div><div class="big acc">Your business</div><p>The same playbook, sized for a growing company.</p></div>
+ </div></div></div></div></div>
+
+<div class="opt"><h2><b>B</b> · Centered intro with three impact tiles</h2>
+<p>Headshot and name centered at the top, then three large tiles with an icon and a short headline each. The last tile is black to mark "now".</p>
+<div class="frame"><div class="B">
+ <img class="hs" src="../../public/sujit-mohanty-headshot.jpg" width="112" height="112" alt="">
+ <h3 class="d">Hi, I'm <span class="acc">Sujit Mohanty.</span></h3>
+ <p class="lead">I built AI inside TikTok and Amazon, where it was never a slide in a deck. Now I bring that playbook to growing businesses.</p>
+ <div style="margin-top:24px;display:flex;gap:10px;justify-content:center"><span class="btn">Book a free consultation</span><span class="btn ghost"><span class="in">in</span>&nbsp; View on LinkedIn</span></div>
+ <div class="tiles">
+  <div class="tile"><span class="eyebrow co">TikTok</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12Z"/></svg></div><div class="k">AI chatbots and ad programs</div><p>Built for TikTok, touching millions of consumers.</p></div>
+  <div class="tile"><span class="eyebrow co">Amazon</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></div><div class="k">AI for a faster supply chain</div><p>Built to make Amazon's supply chain fast.</p></div>
+  <div class="tile dark"><span class="eyebrow co">Northstar</span><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.1 8.9L22 12l-8.9 1.1L12 22l-1.1-8.9L2 12l8.9-1.1z"/></svg></div><div class="k">The same playbook, for you</div><p>Fixed scope, fixed price, built and handed over.</p></div>
+ </div></div></div></div>
+
+<div class="opt"><h2><b>C</b> · Black intro band with a bold figure strip</h2>
+<p>Matches the black header. The strip underneath uses big orange figures, for when you want numbers front and center.</p>
+<div class="frame C"><div class="hero"><img class="hs" src="../../public/sujit-mohanty-headshot.jpg" width="150" height="150" alt="">
+ <div><span class="eyebrow">About</span><h3 class="d">Hi, I'm <span style="color:#fb923c">Sujit Mohanty.</span></h3>
+ <p class="lead">I built AI inside TikTok and Amazon, where it had to work at scale for real customers. Now I bring that playbook to growing businesses.</p>
+ <div style="margin-top:22px;display:flex;gap:10px"><span class="btn or">Book a free consultation</span><span class="btn" style="border:1px solid rgba(255,255,255,.3)"><span class="in">in</span>&nbsp; View on LinkedIn</span></div></div></div>
+ <div class="strip">
+  <div class="cell"><span class="eyebrow">TikTok</span><div class="n">Millions</div><div class="t">of consumers reached</div><p>by AI chatbots and advertising programs I built.</p></div>
+  <div class="cell"><span class="eyebrow">TikTok Shop</span><div class="n">1M+</div><div class="t">sellers on the platform</div><p>that the programs I ran helped scale.</p></div>
+  <div class="cell"><span class="eyebrow">Amazon</span><div class="n">$100M+</div><div class="t">in revenue unlocked</div><p>with AI that made the supply chain fast.</p></div>
+ </div></div></div>
+
+<div class="opt"><h2><b>D</b> · Profile card with a career timeline</h2>
+<p>A small profile card stays on the left; the right side tells the story as a timeline, with a result tag under each step instead of a metrics block.</p>
+<div class="frame"><div class="D">
+ <div class="card"><img class="hs" src="../../public/sujit-mohanty-headshot.jpg" width="120" height="120" alt=""><b>Sujit Mohanty</b><p>Bringing big-tech AI playbooks to growing businesses</p><span class="btn"><span class="in">in</span> View on LinkedIn</span></div>
+ <div><span class="eyebrow">About</span><h3 class="d" style="margin-top:12px">From big-tech AI to <span class="acc">your business.</span></h3>
+  <div class="tl">
+   <div class="st"><div class="co">Amazon</div><p>Built AI to make the supply chain fast.</p><span class="pill"><i></i>Faster planning and delivery</span></div>
+   <div class="st"><div class="co">TikTok</div><p>Built AI chatbots and advertising programs.</p><span class="pill"><i></i>Touched millions of consumers</span></div>
+   <div class="st now"><div class="co acc">Northstar AI Consulting</div><p>The same playbook for growing businesses: one fixed-scope project at a time.</p><span class="pill"><i></i>Built, delivered, handed over</span></div>
+  </div></div></div></div></div>
+<script>(function(){var o=new URLSearchParams(location.search).get('only');if(o===null)return;var n=+o;document.querySelectorAll('.opt').forEach(function(e,i){if(i!==n)e.style.display='none';else{e.style.margin='0';[].forEach.call(e.children,function(c){if(!c.classList.contains('frame'))c.style.display='none';else{c.style.maxWidth='none';c.style.borderRadius='0';c.style.border='0'}})}});document.querySelectorAll('h1.pg,.pgsub').forEach(function(e){e.style.display='none'});document.body.style.padding='0';document.body.style.background='#fff';function r(){parent.postMessage({gal:location.pathname.split('/').pop()+'?'+o,h:document.documentElement.scrollHeight},'*')}addEventListener('load',r);setTimeout(r,800);setTimeout(r,2500)})();</script></body></html>

@@ -1,0 +1,300 @@
+---
+// A looping, screen-recording-style demo of one AI agent handling a quote
+// request: it reads the email, looks things up, drafts a reply and waits for
+// approval. Everything is scripted sample data. Plays only while on screen.
+import { lucideSvg } from '../lib/icon';
+
+const steps = [
+  { icon: 'MailOpen', text: 'Read the request', detail: '3 locations, wants pricing and a call' },
+  { icon: 'Table', text: 'Looked up the pricing sheet', detail: 'Pricing 2026.xlsx · multi-location tier' },
+  { icon: 'CalendarCheck', text: 'Checked the calendar', detail: 'Two open slots on Thursday' },
+  { icon: 'PenLine', text: 'Drafted the reply', detail: 'In your tone, with the right numbers' },
+  { icon: 'UserCheck', text: 'Asked for your approval', detail: 'Nothing is sent without you' },
+];
+
+const reply =
+  'Hi Maria, thanks for reaching out. For three locations you would be on our multi-location plan. I have attached the pricing summary. I have two openings on Thursday, 10:00 or 2:30, if you would like to talk it through. Which works better?';
+---
+
+<div class="ad reveal" data-agent-demo data-reply={reply}>
+  <div class="ad-chrome">
+    <span class="ad-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="ad-title">AI agent · Quote requests</span>
+    <span class="ad-live"><i></i><span data-ad-status>Watching the inbox</span></span>
+  </div>
+
+  <div class="ad-goal">
+    <span>Goal</span>
+    Reply to every new quote request within five minutes.
+    <b data-ad-clock>0:00</b>
+  </div>
+
+  <div class="ad-body" aria-hidden="true">
+    <div class="ad-pane ad-inbox">
+      <p class="ad-h">Inbox</p>
+      <div class="ad-mail ad-new" data-ad-mail>
+        <span class="ad-av">ML</span>
+        <div>
+          <b>Maria Lopez <em>New</em></b>
+          <span>Quote for 3 locations?</span>
+          <small>Hi, we run three dental offices and would like pricing…</small>
+        </div>
+      </div>
+      <div class="ad-mail ad-old"><span class="ad-av">JT</span><div><b>James Tran</b><span>Re: Invoice 1042</span></div></div>
+      <div class="ad-mail ad-old"><span class="ad-av">AK</span><div><b>Aisha Khan</b><span>Thursday works</span></div></div>
+    </div>
+
+    <div class="ad-pane ad-steps">
+      <p class="ad-h">What the agent is doing</p>
+      <ol>
+        {
+          steps.map((s) => (
+            <li data-ad-step>
+              <span class="ad-ic" set:html={lucideSvg(s.icon)} />
+              <div>
+                <b>{s.text}</b>
+                <small>{s.detail}</small>
+              </div>
+              <span class="ad-state"><i class="ad-spin"></i><span class="ad-ok" set:html={lucideSvg('Check')} /></span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="ad-pane ad-draft">
+      <p class="ad-h">Draft reply <span data-ad-badge>Waiting</span></p>
+      <div class="ad-paper">
+        <p class="ad-to">To: Maria Lopez · Lopez Dental</p>
+        <p class="ad-text"><span data-ad-text></span><i class="ad-caret"></i></p>
+        <p class="ad-att" data-ad-att><span set:html={lucideSvg('Paperclip')} />Pricing summary.pdf</p>
+      </div>
+      <div class="ad-actions">
+        <span class="ad-btn" data-ad-approve>Approve and send</span>
+        <span class="ad-btn ad-ghost">Edit</span>
+      </div>
+      <div class="ad-toast" data-ad-toast>
+        <span set:html={lucideSvg('Check')} />
+        Sent 1 min 12 s after the request · CRM updated
+      </div>
+    </div>
+
+    <span class="ad-cursor" data-ad-cursor>
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#0a0a0a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+    </span>
+  </div>
+
+  <p class="ad-caption">Illustrative demo with sample data. This is one agent handling one request, start to finish.</p>
+  <p class="sr-only">
+    Animated demo: a quote request arrives. The AI agent reads it, looks up the pricing sheet, checks the
+    calendar, drafts a reply and asks for approval. After approval the reply is sent about one minute
+    after the request arrived.
+  </p>
+</div>
+
+<script>
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  document.querySelectorAll<HTMLElement>('[data-agent-demo]').forEach((root) => {
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-ad-step]')];
+    const mail = q('[data-ad-mail]');
+    const text = q('[data-ad-text]');
+    const att = q('[data-ad-att]');
+    const badge = q('[data-ad-badge]');
+    const approve = q('[data-ad-approve]');
+    const toast = q('[data-ad-toast]');
+    const cursor = q('[data-ad-cursor]');
+    const status = q('[data-ad-status]');
+    const clock = q('[data-ad-clock]');
+    const body = q('.ad-body');
+    const reply = root.dataset.reply ?? '';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let visible = false;
+    let running = false;
+    // Wait, but hold while the demo is off screen.
+    const pause = async (ms: number) => {
+      await wait(ms);
+      while (!visible) await wait(250);
+    };
+    const setClock = (s: number) => (clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+
+    const reset = () => {
+      root.classList.remove('ad-arrived', 'ad-sent', 'ad-click');
+      steps.forEach((s) => s.classList.remove('ad-doing', 'ad-done'));
+      text.textContent = '';
+      att.classList.remove('ad-show');
+      approve.classList.remove('ad-ready', 'ad-pressed');
+      toast.classList.remove('ad-show');
+      badge.textContent = 'Waiting';
+      badge.className = '';
+      status.textContent = 'Watching the inbox';
+      cursor.style.opacity = '0';
+      cursor.style.transform = 'translate(40%, 85%)';
+      setClock(0);
+    };
+
+    const finalState = () => {
+      root.classList.add('ad-arrived', 'ad-sent');
+      steps.forEach((s) => s.classList.add('ad-done'));
+      text.textContent = reply;
+      att.classList.add('ad-show');
+      toast.classList.add('ad-show');
+      badge.textContent = 'Sent';
+      badge.className = 'ad-b-sent';
+      status.textContent = 'Reply sent';
+      setClock(72);
+    };
+
+    const play = async () => {
+      if (running) return;
+      running = true;
+      for (;;) {
+        reset();
+        await pause(1200);
+        root.classList.add('ad-arrived');
+        status.textContent = 'New request';
+        await pause(1100);
+
+        const times = [6, 19, 31, 58, 64];
+        for (let i = 0; i < steps.length; i++) {
+          status.textContent = steps[i].querySelector('b')!.textContent + '…';
+          steps[i].classList.add('ad-doing');
+          if (i === 3) {
+            badge.textContent = 'Writing';
+            badge.className = 'ad-b-write';
+            for (let c = 0; c <= reply.length; c += 3) {
+              text.textContent = reply.slice(0, c);
+              await wait(22);
+            }
+            text.textContent = reply;
+            att.classList.add('ad-show');
+          } else {
+            await pause(1000);
+          }
+          steps[i].classList.remove('ad-doing');
+          steps[i].classList.add('ad-done');
+          setClock(times[i]);
+          await pause(350);
+        }
+
+        badge.textContent = 'Needs you';
+        badge.className = 'ad-b-need';
+        status.textContent = 'Waiting for approval';
+        approve.classList.add('ad-ready');
+        await pause(700);
+
+        // Move the pointer to the Approve button and click it.
+        const b = body.getBoundingClientRect();
+        const a = approve.getBoundingClientRect();
+        cursor.style.opacity = '1';
+        cursor.style.transform = `translate(${a.left - b.left + a.width * 0.55}px, ${a.top - b.top + a.height * 0.5}px)`;
+        await pause(1300);
+        approve.classList.add('ad-pressed');
+        root.classList.add('ad-click');
+        await pause(350);
+        root.classList.add('ad-sent');
+        toast.classList.add('ad-show');
+        badge.textContent = 'Sent';
+        badge.className = 'ad-b-sent';
+        status.textContent = 'Reply sent';
+        setClock(72);
+        cursor.style.opacity = '0';
+        await pause(4200);
+      }
+    };
+
+    if (reduce) {
+      finalState();
+      return;
+    }
+    reset();
+    new IntersectionObserver(
+      (entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) play();
+      },
+      { threshold: 0.25 }
+    ).observe(root);
+  });
+</script>
+
+<style is:global>
+  .ad { border: 1px solid rgba(10, 10, 10, 0.14); border-radius: 18px; overflow: hidden; background: #f4f4f2; box-shadow: 0 30px 70px -34px rgba(10, 10, 10, 0.45); }
+  .ad-chrome { display: flex; align-items: center; gap: 14px; height: 44px; padding: 0 16px; background: #0a0a0a; color: #fff; font-size: 13px; }
+  .ad-dots { display: flex; gap: 6px; }
+  .ad-dots i { width: 10px; height: 10px; border-radius: 50%; background: #3f3f46; }
+  .ad-title { font-weight: 600; }
+  .ad-live { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.75); font-size: 12.5px; }
+  .ad-live i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: ad-pulse 1.4s ease-in-out infinite; }
+  @keyframes ad-pulse { 50% { opacity: 0.3; } }
+  .ad-goal { display: flex; align-items: center; gap: 12px; padding: 11px 18px; background: #fff; border-bottom: 1px solid rgba(10, 10, 10, 0.08); font-size: 14.5px; font-weight: 500; }
+  .ad-goal span { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #c2410c; }
+  .ad-goal b { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; background: #0a0a0a; color: #fff; border-radius: 999px; padding: 4px 10px; }
+
+  .ad-body { position: relative; display: grid; grid-template-columns: 0.85fr 1fr 1.2fr; gap: 12px; padding: 14px; min-height: 380px; }
+  .ad-pane { background: #fff; border: 1px solid rgba(10, 10, 10, 0.08); border-radius: 14px; padding: 14px; min-width: 0; display: flex; flex-direction: column; }
+  .ad-h { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6b6b; margin-bottom: 12px; }
+  .ad-h span { letter-spacing: 0; text-transform: none; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: #f1f1ee; color: #57606a; transition: background 0.2s, color 0.2s; }
+  .ad-h span.ad-b-write { background: #e0f2fe; color: #075985; }
+  .ad-h span.ad-b-need { background: #ffedd5; color: #9a3412; }
+  .ad-h span.ad-b-sent { background: #d1fae5; color: #065f46; }
+
+  .ad-mail { display: flex; gap: 10px; padding: 10px; border-radius: 10px; }
+  .ad-mail b { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; }
+  .ad-mail em { font-style: normal; font-size: 10px; font-weight: 700; background: #c2410c; color: #fff; border-radius: 999px; padding: 1px 6px; }
+  .ad-mail span { display: block; font-size: 13px; }
+  .ad-mail small { display: block; margin-top: 3px; font-size: 12px; color: #6b6b6b; line-height: 1.4; }
+  .ad-mail .ad-av { flex: 0 0 30px; height: 30px; border-radius: 50%; background: #e7e5e4; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #44403c; }
+  .ad-old { opacity: 0.5; }
+  .ad-new { background: #fff6ef; border: 1px solid rgba(194, 65, 12, 0.25); max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; overflow: hidden; transform: translateY(-8px); transition: max-height 0.5s, opacity 0.4s, transform 0.5s, padding 0.5s; margin-bottom: 0; }
+  .ad-arrived .ad-new { max-height: 130px; padding-top: 10px; padding-bottom: 10px; opacity: 1; transform: none; margin-bottom: 6px; }
+  .ad-sent .ad-new em { background: #059669; font-size: 0; }
+  .ad-sent .ad-new em::after { content: 'Replied'; font-size: 10px; }
+
+  .ad-steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .ad-steps li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; border: 1px solid transparent; opacity: 0.35; transition: opacity 0.3s, border-color 0.3s, background 0.3s; }
+  .ad-steps li b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+  .ad-steps li small { display: block; font-size: 12px; color: #6b6b6b; line-height: 1.35; }
+  .ad-steps li > div { min-width: 0; flex: 1; }
+  .ad-ic svg { width: 17px; height: 17px; stroke: #c2410c; stroke-width: 1.8; display: block; }
+  .ad-state { flex: 0 0 18px; height: 18px; position: relative; }
+  .ad-spin, .ad-ok { position: absolute; inset: 0; opacity: 0; }
+  .ad-spin { border: 2px solid rgba(194, 65, 12, 0.25); border-top-color: #c2410c; border-radius: 50%; animation: ad-rot 0.7s linear infinite; }
+  @keyframes ad-rot { to { transform: rotate(360deg); } }
+  .ad-ok { border-radius: 50%; background: #059669; display: grid; place-items: center; }
+  .ad-ok svg { width: 11px; height: 11px; stroke: #fff; stroke-width: 3; }
+  .ad-steps li.ad-doing { opacity: 1; border-color: rgba(194, 65, 12, 0.35); background: #fffaf6; }
+  .ad-steps li.ad-doing .ad-spin { opacity: 1; }
+  .ad-steps li.ad-done { opacity: 1; }
+  .ad-steps li.ad-done .ad-ok { opacity: 1; }
+
+  .ad-paper { flex: 1; border: 1px solid rgba(10, 10, 10, 0.1); border-radius: 10px; padding: 12px 14px; background: #fcfcfb; }
+  .ad-to { font-size: 12px; color: #6b6b6b; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(10, 10, 10, 0.08); }
+  .ad-text { font-size: 13.5px; line-height: 1.55; color: #18181b; min-height: 7.5em; }
+  .ad-caret { display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; background: #0a0a0a; vertical-align: -2px; animation: ad-pulse 0.9s steps(1) infinite; }
+  .ad-sent .ad-caret { display: none; }
+  .ad-att { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 10px; border-radius: 8px; background: #f1f1ee; font-size: 12px; font-weight: 500; opacity: 0; transition: opacity 0.3s; }
+  .ad-att.ad-show { opacity: 1; }
+  .ad-att svg { width: 13px; height: 13px; stroke: #57606a; }
+  .ad-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .ad-btn { display: inline-flex; align-items: center; height: 36px; padding: 0 15px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #d6d3d1; color: #fff; transition: background 0.25s, transform 0.12s, box-shadow 0.25s; }
+  .ad-btn.ad-ghost { background: transparent; color: #57606a; border: 1px solid rgba(10, 10, 10, 0.15); }
+  .ad-btn.ad-ready { background: #c2410c; box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.18); }
+  .ad-btn.ad-pressed { transform: scale(0.95); background: #059669; box-shadow: none; }
+  .ad-toast { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: #ecfdf5; color: #065f46; font-size: 12.5px; font-weight: 600; opacity: 0; transform: translateY(6px); transition: opacity 0.35s, transform 0.35s; }
+  .ad-toast.ad-show { opacity: 1; transform: none; }
+  .ad-toast svg { width: 14px; height: 14px; stroke: #059669; stroke-width: 3; flex: none; }
+
+  .ad-cursor { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; transition: transform 1.1s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.3s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); z-index: 3; }
+  .ad-caption { padding: 10px 18px 12px; font-size: 12.5px; color: #6b6b6b; background: #fff; border-top: 1px solid rgba(10, 10, 10, 0.08); }
+
+  @media (max-width: 1023px) {
+    .ad-body { grid-template-columns: 1fr; }
+    .ad-old { display: none; }
+    .ad-goal { flex-wrap: wrap; }
+    .ad-title { font-size: 12.5px; }
+    .ad-cursor { display: none; }
+  }
+</style>

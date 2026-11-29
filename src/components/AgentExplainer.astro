@@ -2,6 +2,7 @@
 // "What is an AI agent" explainer: one diagram (goal -> working loop -> finished
 // work) plus six plain-language things an agent can do. Pure CSS animation.
 import { lucideSvg } from '../lib/icon';
+import AgentDemo from './AgentDemo.astro';
 
 const loopSteps = [
   { label: 'Understand', note: 'Reads the request' },
@@ -47,7 +48,15 @@ const abilities = [
       to you when a decision is yours to make.
     </p>
 
-    <div class="reveal ax-card mt-12 md:mt-16">
+    <div class="mt-12 md:mt-16">
+      <AgentDemo />
+    </div>
+
+    <h3 class="reveal mt-14 md:mt-20 font-display font-semibold text-[24px] md:text-[28px] tracking-tight">
+      How an agent works
+    </h3>
+
+    <div class="reveal ax-card mt-8">
       <div class="ax-flow">
         <div class="ax-col">
           <span class="ax-kicker">1 · You give it a goal</span>
