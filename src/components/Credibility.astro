@@ -1,0 +1,84 @@
+---
+// "Who you work with": four background tiles beside a mission quote. Stands in
+// for the awards-and-testimonial block on agency sites, without client claims.
+import { bio } from '../data/bio';
+
+const tiles = [
+  { tag: 'TikTok', title: 'AI chatbots and advertising programs', note: 'Touched millions of consumers' },
+  { tag: 'Amazon', title: 'AI that made the supply chain fast', note: 'Inside fulfillment and planning systems' },
+  { tag: 'CX Network', title: 'Conference speaker', note: 'How AI is changing customer experience' },
+  { tag: 'Customer Contact Week', title: 'Panel speaker', note: 'Las Vegas' },
+];
+---
+
+<section id="who" class="bg-[#F4F4F2] py-14 md:py-20" aria-labelledby="who-heading">
+  <div class="container-page">
+    <h2 id="who-heading" class="sr-only">Who you work with</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+        {
+          tiles.map((t) => (
+            <div class="reveal cr-tile">
+              <h3 class="font-display font-semibold text-[19px] md:text-[21px] leading-[1.2] tracking-tight">{t.title}</h3>
+              <p class="mt-2 text-[13.5px] body-secondary leading-[1.45]">{t.note}</p>
+              <span class="cr-tag">{t.tag}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <figure class="reveal cr-quote">
+        <span class="cr-mark" aria-hidden="true">”</span>
+        <blockquote class="font-display font-semibold text-[23px] md:text-[28px] leading-[1.25] tracking-tight">
+          My mission is to understand where AI agents and frontier
+          models really fit a business, and where they don't, before anything gets built.
+        </blockquote>
+        <figcaption class="mt-auto pt-8 flex items-center gap-4">
+          <img src={bio.headshot} alt="" width="52" height="52" loading="lazy" class="w-13 h-13 rounded-full object-cover" style="width:52px;height:52px" />
+          <div>
+            <p class="font-semibold text-[15px]">Sujit Mohanty</p>
+            <p class="text-[13.5px] body-secondary">Founder, Northstar AI Consulting</p>
+          </div>
+          <a href="/about/" class="ml-auto inline-flex items-center h-10 px-4 rounded-full border border-border-hover text-[13.5px] font-medium transition-colors duration-200 ease-smooth hover:border-text-primary">
+            About me
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cr-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 168px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 24px 24px 22px;
+  }
+  .cr-tag {
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c2410c;
+  }
+  .cr-quote {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 22px;
+    padding: 30px 32px 28px;
+  }
+  .cr-mark {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 64px;
+    line-height: 0.7;
+    color: #d4d4d8;
+    margin-bottom: 14px;
+  }
+</style>

@@ -1,25 +1,32 @@
 ---
-// A deliberately simple picture of agent orchestration:
-// request -> lead agent -> three specialists in parallel -> you approve.
+// Multi-agent orchestration demo: five agents, each doing its own work and
+// messaging the others, shown in the same explorer frame as Northstar
+// Knowledge. Everything is scripted sample data.
 import { lucideSvg } from '../lib/icon';
+import SolutionShell from './SolutionShell.astro';
 
-const specialists = [
-  { icon: 'Search', name: 'Researcher', text: 'Pulls the facts from your documents and inbox.' },
-  { icon: 'PenLine', name: 'Writer', text: 'Drafts the brief, reply or report.' },
-  { icon: 'ListChecks', name: 'Checker', text: 'Reviews the draft against your rules.' },
+const agents = [
+  { key: 'planner', name: 'Planner', role: 'Splits the job, tracks progress', icon: 'Workflow', color: '#0a0a0a', x: 50, y: 15 },
+  { key: 'researcher', name: 'Researcher', role: 'Finds the facts', icon: 'Search', color: '#2563eb', x: 17, y: 42 },
+  { key: 'analyst', name: 'Analyst', role: 'Runs the numbers', icon: 'ChartColumn', color: '#7c3aed', x: 83, y: 42 },
+  { key: 'writer', name: 'Writer', role: 'Drafts the work', icon: 'PenLine', color: '#c2410c', x: 28, y: 80 },
+  { key: 'reviewer', name: 'Reviewer', role: 'Checks it against your rules', icon: 'ShieldCheck', color: '#059669', x: 72, y: 80 },
 ];
 
+// Every pair is connected: any agent can talk to any other.
+const links = agents.flatMap((a, i) => agents.slice(i + 1).map((b) => ({ a, b })));
+
 const points = [
-  { title: 'Shared context', text: 'Every agent works from the same documents and history, so nothing gets lost between steps.' },
-  { title: 'Focused work, in parallel', text: 'Each specialist does one job well, at the same time as the others.' },
-  { title: 'A clear handoff to you', text: 'The team stops and asks before anything leaves the building.' },
+  { title: 'Each agent has one job', text: 'A planner, a researcher, an analyst, a writer and a reviewer, each with its own tools and instructions.' },
+  { title: 'They talk to each other', text: 'Agents pass findings, ask questions and send work back for fixes without waiting for a person in between.' },
+  { title: 'You get the final say', text: 'The team reports back with sources attached, and nothing goes out until you approve it.' },
 ];
 ---
 
-<section id="ai-teams" class="section-pad" aria-labelledby="ai-teams-heading">
+<section id="ai-teams" class="section-pad sx-section" aria-labelledby="ai-teams-heading">
   <div class="container-page">
     <div class="reveal">
-      <span class="label-eyebrow">A team behind your team</span>
+      <span class="label-eyebrow">Multi-agent orchestration</span>
     </div>
 
     <h2
@@ -30,70 +37,63 @@ const points = [
     </h2>
 
     <p class="reveal mt-6 md:mt-8 max-w-[62ch] text-[17px] md:text-[19px] body-secondary leading-[1.55]">
-      Bigger jobs are split between a few specialist agents. A lead agent hands out the
-      work, the specialists do their part side by side, and you approve the result.
+      Bigger jobs are split between several agents. Each one does its own part, they pass work
+      and questions between themselves, and the finished result comes back to you.
     </p>
+  </div>
 
-    <div
-      class="reveal at-card mt-12 md:mt-16"
-      role="img"
-      aria-label="A request goes to a lead agent, which splits it between a researcher, a writer and a checker. Their work comes back to you for approval."
-    >
-      <div class="at-node at-request">
-        <span class="at-kicker">The request</span>
-        <p class="at-quote">“Get me ready for Thursday’s customer kickoff.”</p>
-        <span class="at-meta">From Slack or email</span>
-      </div>
-
-      <div class="at-link" aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,50 L100,50" /></svg>
-      </div>
-
-      <div class="at-node at-lead">
-        <span class="at-icon" set:html={lucideSvg('Sparkles')} />
-        <b>Lead agent</b>
-        <span class="at-lead-text">Splits the job and hands out the work</span>
-      </div>
-
-      <div class="at-link" aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M0,50 C55,50 45,16.67 100,16.67" />
-          <path d="M0,50 L100,50" />
-          <path d="M0,50 C55,50 45,83.33 100,83.33" />
+  <div data-orchestration>
+    <SolutionShell name="NORTHSTAR AGENTS" mode="ORCHESTRATION" note="Sample workflow · No company data connected">
+      <div slot="stage" class="sx-stage" data-stage aria-hidden="true">
+        <div class="sx-state"><i></i><span data-state>Five agents, one job</span></div>
+        <svg class="sx-links" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {links.map((l) => <line data-link={`${l.a.key}-${l.b.key}`} x1={l.a.x} y1={l.a.y} x2={l.b.x} y2={l.b.y} />)}
         </svg>
-      </div>
-
-      <div class="at-specialists">
         {
-          specialists.map((s) => (
-            <div class="at-cell">
-              <div class="at-node at-spec">
-                <span class="icon-accent-card" set:html={lucideSvg(s.icon)} />
-                <div>
-                  <b>{s.name}</b>
-                  <p>{s.text}</p>
-                </div>
+          agents.map((a) => (
+            <div class="sx-node ot-agent" data-agent={a.key} data-x={a.x} data-y={a.y} data-color={a.color} style={`left:${a.x}%;top:${a.y}%;--c:${a.color}`}>
+              <span class="ot-ic" set:html={lucideSvg(a.icon)} />
+              <div>
+                <b>{a.name}</b>
+                <small data-status>{a.role}</small>
               </div>
+              <span class="ot-dot"></span>
             </div>
           ))
         }
       </div>
 
-      <div class="at-link" aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M0,16.67 C55,16.67 45,50 100,50" />
-          <path d="M0,50 L100,50" />
-          <path d="M0,83.33 C55,83.33 45,50 100,50" />
-        </svg>
-      </div>
+      <Fragment slot="panel">
+        <div class="sx-phead">
+          <b>Team channel</b>
+          <span>What the agents are saying to each other.</span>
+        </div>
+        <div class="sx-pbody">
+          <div>
+            <div class="sx-label" style="margin-bottom:8px">The job</div>
+            <div class="sx-goal">Prepare the quarterly customer review for Monday.</div>
+          </div>
+          <ol class="ot-feed" data-feed aria-hidden="true"></ol>
+          <div class="ot-done sx-in" data-done>
+            <span set:html={lucideSvg('Check')} />
+            <div><b>Ready for your approval</b><small>Quarterly customer review · 12 sources linked</small></div>
+          </div>
+        </div>
+        <div class="sx-pfoot">Scripted demo with sample data.</div>
+      </Fragment>
 
-      <div class="at-node at-you">
-        <span class="at-kicker">You approve</span>
-        <b>Kickoff brief, ready</b>
-        <span class="at-meta">Sources linked. Nothing sent without you.</span>
-      </div>
-    </div>
+      <Fragment slot="legend">
+        {agents.map((a) => <span><i style={`background:${a.color}`}></i>{a.name}</span>)}
+      </Fragment>
+    </SolutionShell>
+  </div>
 
+  <div class="container-page">
+    <p class="sr-only">
+      Animated demo: a planner agent splits a job between a researcher and an analyst, who share
+      findings with a writer. A reviewer sends the draft back for fixes, then approves it, and
+      the planner reports that the work is ready for your approval.
+    </p>
     <div class="mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
       {
         points.map((p, i) => (
@@ -110,150 +110,150 @@ const points = [
   </div>
 </section>
 
-<style>
-  .at-card {
-    display: grid;
-    grid-template-columns:
-      minmax(0, 1fr) 44px minmax(0, 0.9fr) 64px minmax(0, 1.35fr) 64px minmax(0, 1fr);
-    align-items: stretch;
-    border: 1px solid rgba(10, 10, 10, 0.08);
-    border-radius: 24px;
-    background: linear-gradient(180deg, #fffaf6 0%, #ffffff 70%);
-    padding: 36px 32px;
-  }
-  .at-node {
-    background: #fff;
-    border: 1px solid rgba(10, 10, 10, 0.1);
-    border-radius: 16px;
-    padding: 16px;
-    align-self: center;
-  }
-  .at-node b {
-    display: block;
-    font-size: 15.5px;
-    font-weight: 600;
-  }
-  .at-kicker {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #c2410c;
-    margin-bottom: 8px;
-  }
-  .at-quote {
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.45;
-  }
-  .at-meta {
-    display: block;
-    margin-top: 8px;
-    font-size: 12.5px;
-    color: #6b6b6b;
-    line-height: 1.45;
-  }
-  .at-lead {
-    background: #0a0a0a;
-    border-color: #0a0a0a;
-    color: #fff;
-    text-align: center;
-    padding: 22px 14px;
-    box-shadow: 0 16px 40px rgba(10, 10, 10, 0.2);
-  }
-  .at-lead-text {
-    display: block;
-    margin-top: 6px;
-    font-size: 12.5px;
-    color: rgba(255, 255, 255, 0.7);
-    line-height: 1.45;
-  }
-  .at-icon {
-    display: inline-grid;
-    place-items: center;
-    margin-bottom: 8px;
-  }
-  .at-icon :global(svg) {
-    width: 24px;
-    height: 24px;
-    stroke: #fb923c;
-    stroke-width: 1.75;
-  }
-  .at-specialists {
-    display: grid;
-    grid-template-rows: repeat(3, 1fr);
-  }
-  .at-cell {
-    display: flex;
-    align-items: center;
-    padding: 7px 0;
-  }
-  .at-spec {
-    width: 100%;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 14px;
-  }
-  .at-spec p {
-    margin-top: 2px;
-    font-size: 12.5px;
-    color: #6b6b6b;
-    line-height: 1.45;
-  }
-  .at-you {
-    border-color: #c2410c;
-    box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.1);
-  }
+<script>
+  import { packet, prefersReducedMotion, whileOnScreen } from '../lib/stage';
 
-  .at-link svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    overflow: visible;
-  }
-  .at-link path {
-    fill: none;
-    stroke: #c2410c;
-    stroke-width: 1.75;
-    stroke-dasharray: 5 6;
-    vector-effect: non-scaling-stroke;
-    animation: at-flow 0.9s linear infinite;
-  }
-  @keyframes at-flow {
-    to {
-      stroke-dashoffset: -11;
-    }
-  }
+  type Step =
+    | { say: [string, string, string] } // from, to, message
+    | { work: Record<string, string> } // agent -> status while working
+    | { done: string[] }; // agents that finished
 
-  @media (max-width: 1023px) {
-    .at-card {
-      grid-template-columns: 1fr;
-      padding: 22px 18px;
-    }
-    .at-link {
-      height: 30px;
-      display: flex;
-      justify-content: center;
-    }
-    .at-link svg {
-      display: none;
-    }
-    .at-link::before {
-      content: '';
-      width: 2px;
-      height: 100%;
-      background: repeating-linear-gradient(180deg, #c2410c 0 5px, transparent 5px 11px);
-    }
-    .at-specialists {
-      grid-template-rows: none;
-    }
-  }
+  const script: Step[] = [
+    { work: { planner: 'Splitting the job' } },
+    { say: ['planner', 'researcher', 'Pull churn data and the top support themes.'] },
+    { say: ['planner', 'analyst', 'Size the revenue at risk by account.'] },
+    { work: { planner: 'Tracking progress', researcher: 'Reading 214 tickets', analyst: 'Building the model' } },
+    { say: ['researcher', 'analyst', 'Top driver is onboarding delays. Data attached.'] },
+    { say: ['analyst', 'writer', 'Three accounts at risk. Numbers and chart attached.'] },
+    { say: ['researcher', 'writer', 'Customer quotes and sources attached.'] },
+    { done: ['researcher', 'analyst'] },
+    { work: { writer: 'Drafting the review' } },
+    { say: ['writer', 'reviewer', 'Draft ready for checking.'] },
+    { work: { reviewer: 'Checking claims and tone' } },
+    { say: ['reviewer', 'writer', 'Two claims need a source before this goes out.'] },
+    { work: { writer: 'Fixing two claims' } },
+    { say: ['writer', 'reviewer', 'Fixed. Sources linked.'] },
+    { done: ['writer'] },
+    { say: ['reviewer', 'planner', 'Approved against your rules.'] },
+    { done: ['reviewer', 'planner'] },
+  ];
 
-  @media (prefers-reduced-motion: reduce) {
-    .at-link path {
-      animation: none;
+  document.querySelectorAll<HTMLElement>('[data-orchestration]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const feed = root.querySelector<HTMLElement>('[data-feed]')!;
+    const done = root.querySelector<HTMLElement>('[data-done]')!;
+    const state = root.querySelector<HTMLElement>('[data-state]')!;
+    const nodes = new Map<string, HTMLElement>();
+    root.querySelectorAll<HTMLElement>('[data-agent]').forEach((n) => nodes.set(n.dataset.agent!, n));
+    const roles = new Map([...nodes].map(([k, n]) => [k, n.querySelector('[data-status]')!.textContent ?? '']));
+    const name = (k: string) => nodes.get(k)!.querySelector('b')!.textContent ?? k;
+    const pos = (k: string): [number, number] => [Number(nodes.get(k)!.dataset.x), Number(nodes.get(k)!.dataset.y)];
+    const link = (a: string, b: string) =>
+      root.querySelector(`[data-link="${a}-${b}"]`) ?? root.querySelector(`[data-link="${b}-${a}"]`);
+    const setStatus = (k: string, text: string, cls: '' | 'ot-working' | 'ot-finished') => {
+      const n = nodes.get(k)!;
+      n.querySelector('[data-status]')!.textContent = text;
+      n.classList.remove('ot-working', 'ot-finished');
+      if (cls) n.classList.add(cls);
+    };
+    const addMessage = (from: string, to: string, text: string) => {
+      const li = document.createElement('li');
+      li.className = 'sx-in';
+      li.innerHTML = `<span><b style="color:${nodes.get(from)!.dataset.color}"></b><i>to</i><b style="color:${nodes.get(to)!.dataset.color}"></b></span><p></p>`;
+      const [f, t] = li.querySelectorAll('b');
+      f.textContent = name(from);
+      t.textContent = name(to);
+      li.querySelector('p')!.textContent = text;
+      feed.appendChild(li);
+      requestAnimationFrame(() => li.classList.add('sx-on'));
+      feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' });
+    };
+    const reset = () => {
+      feed.innerHTML = '';
+      done.classList.remove('sx-on');
+      nodes.forEach((_, k) => setStatus(k, roles.get(k)!, ''));
+      state.textContent = 'Five agents, one job';
+    };
+
+    if (prefersReducedMotion()) {
+      script.forEach((s) => 'say' in s && addMessage(...s.say));
+      nodes.forEach((_, k) => setStatus(k, 'Done', 'ot-finished'));
+      done.classList.add('sx-on');
+      state.textContent = 'Ready for your approval';
+      return;
     }
+
+    const screen = whileOnScreen(root);
+    screen.observe(async () => {
+      for (;;) {
+        reset();
+        await screen.pause(1400);
+        for (const step of script) {
+          if ('work' in step) {
+            Object.entries(step.work).forEach(([k, text]) => setStatus(k, text, 'ot-working'));
+            await screen.pause(1100);
+          } else if ('done' in step) {
+            step.done.forEach((k) => setStatus(k, 'Done', 'ot-finished'));
+            await screen.pause(500);
+          } else {
+            const [from, to, text] = step.say;
+            state.textContent = `${name(from)} is messaging ${name(to)}`;
+            const l = link(from, to);
+            l?.classList.add('sx-hot');
+            nodes.get(from)!.classList.add('ot-talking');
+            await packet(stage, pos(from), pos(to), nodes.get(from)!.dataset.color);
+            nodes.get(from)!.classList.remove('ot-talking');
+            nodes.get(to)!.classList.add('ot-ping');
+            addMessage(from, to, text);
+            await screen.pause(900);
+            nodes.get(to)!.classList.remove('ot-ping');
+            l?.classList.remove('sx-hot');
+          }
+        }
+        state.textContent = 'Ready for your approval';
+        done.classList.add('sx-on');
+        await screen.pause(5200);
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .ot-agent { display: flex; align-items: center; gap: 10px; width: 190px; padding: 11px 12px; background: #fff; border: 1px solid rgba(10, 10, 10, 0.12); border-radius: 14px; box-shadow: 0 10px 26px -16px rgba(10, 10, 10, 0.4); transition: border-color 0.25s, box-shadow 0.25s; }
+  .ot-agent b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+  .ot-agent small { display: block; font-size: 11.5px; color: #6b6b6b; line-height: 1.3; margin-top: 2px; }
+  .ot-agent > div { min-width: 0; flex: 1; }
+  .ot-ic { flex: 0 0 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--c); }
+  .ot-ic svg { width: 17px; height: 17px; stroke: #fff; stroke-width: 1.9; display: block; }
+  .ot-dot { flex: 0 0 9px; height: 9px; border-radius: 50%; background: #d4d4d8; transition: background 0.25s; }
+  .ot-working { border-color: var(--c); }
+  .ot-working .ot-dot { background: var(--c); animation: sx-pulse 0.9s ease-in-out infinite; }
+  .ot-working small { color: #0a0a0a; }
+  .ot-finished .ot-dot { background: #059669; }
+  .ot-talking, .ot-ping { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent), 0 10px 26px -16px rgba(10, 10, 10, 0.4); }
+
+  .ot-feed { list-style: none; margin: 0; padding: 0; flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 7px; }
+  .ot-feed li { border: 1px solid rgba(10, 10, 10, 0.1); border-radius: 11px; padding: 8px 11px; flex: none; }
+  .ot-feed li span { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .ot-feed li span b { font-weight: 600; }
+  .ot-feed li span i { font-style: normal; color: #8a8a8a; }
+  .ot-feed li p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.4; color: #27272a; }
+  .ot-done { display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.3); flex: none; }
+  .ot-done > span { flex: 0 0 26px; height: 26px; border-radius: 50%; background: #059669; display: grid; place-items: center; }
+  .ot-done svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 3; }
+  .ot-done b { display: block; font-size: 14px; font-weight: 600; color: #065f46; }
+  .ot-done small { display: block; font-size: 12px; color: #047857; }
+
+  @media (max-width: 1100px) {
+    .ot-agent { width: 160px; padding: 9px 10px; }
+    .ot-agent small { font-size: 10.5px; }
+  }
+  @media (max-width: 780px) {
+    .ot-agent { width: 122px; gap: 6px; padding: 7px; }
+    .ot-dot { display: none; }
+    .ot-ic { flex-basis: 26px; height: 26px; border-radius: 8px; }
+    .ot-ic svg { width: 14px; height: 14px; }
+    .ot-agent b { font-size: 12.5px; }
+    .ot-agent small { font-size: 10px; }
   }
 </style>

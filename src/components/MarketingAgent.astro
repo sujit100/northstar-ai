@@ -1,0 +1,345 @@
+---
+// Single-agent demo: one AI agent watching and adjusting ad spend across
+// Facebook, Instagram, TikTok, Google Ads and YouTube. Same explorer frame as
+// Northstar Knowledge. All figures are scripted sample data.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { lucideSvg } from '../lib/icon';
+import SolutionShell from './SolutionShell.astro';
+
+// Brand marks from Simple Icons (public/logos/ads), tinted with each brand color.
+const mark = (file: string, fill: string, defs = '') =>
+  readFileSync(resolve(process.cwd(), 'public/logos/ads', `${file}.svg`), 'utf-8')
+    .replace(/<title>.*?<\/title>/, defs)
+    .replace('<path ', `<path fill="${fill}" `);
+
+const igDefs =
+  '<defs><radialGradient id="ma-ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs>';
+
+const platforms = [
+  { key: 'facebook', name: 'Facebook', svg: mark('facebook', '#0866FF'), x: 17, y: 21 },
+  { key: 'instagram', name: 'Instagram', svg: mark('instagram', 'url(#ma-ig)', igDefs), x: 83, y: 21 },
+  { key: 'tiktok', name: 'TikTok', svg: mark('tiktok', '#000000'), x: 15, y: 70 },
+  { key: 'googleads', name: 'Google Ads', svg: mark('googleads', '#4285F4'), x: 85, y: 70 },
+  { key: 'youtube', name: 'YouTube', svg: mark('youtube', '#FF0000'), x: 50, y: 88 },
+];
+const agent = { x: 50, y: 45 };
+
+const points = [
+  { title: 'Watches every platform at once', text: 'Spend, cost per result and return are checked across all your ad accounts through the day, not once a week.' },
+  { title: 'Acts inside the limits you set', text: 'It pauses what stopped working and moves budget toward what is, up to the caps and rules you define.' },
+  { title: 'Asks before the big moves', text: 'Anything above your threshold waits for a yes from you, with the reasoning attached.' },
+];
+---
+
+<section id="marketing-agent" class="section-pad sx-section" aria-labelledby="marketing-agent-heading">
+  <div class="container-page">
+    <div class="reveal">
+      <span class="label-eyebrow">Single AI agent · Marketing</span>
+    </div>
+
+    <h2
+      id="marketing-agent-heading"
+      class="reveal mt-6 md:mt-8 heading-display text-[36px] sm:text-[46px] md:text-[56px] lg:text-[60px] tracking-tightest-3 max-w-[20ch]"
+    >
+      One agent watching <span class="text-accent">every ad dollar.</span>
+    </h2>
+
+    <p class="reveal mt-6 md:mt-8 max-w-[62ch] text-[17px] md:text-[19px] body-secondary leading-[1.55]">
+      An AI agent that monitors and controls your advertising spend across Facebook, Instagram,
+      TikTok, Google Ads and YouTube, shifting budget toward what works and flagging what doesn't.
+    </p>
+  </div>
+
+  <div data-marketing>
+    <SolutionShell name="NORTHSTAR AGENTS" mode="AD SPEND" note="Sample figures · No ad accounts connected">
+      <div slot="stage" class="sx-stage" data-stage aria-hidden="true">
+        <div class="sx-state"><i></i><span data-state>Monitoring 5 platforms</span></div>
+        <svg class="sx-links" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {platforms.map((p) => <line data-link={p.key} x1={agent.x} y1={agent.y} x2={p.x} y2={p.y} />)}
+        </svg>
+
+        <div class="sx-node ma-agent" style={`left:${agent.x}%;top:${agent.y}%`}>
+          <span set:html={lucideSvg('Sparkles')} />
+          <b>Marketing agent</b>
+          <small data-agent-status>Watching spend</small>
+        </div>
+
+        {
+          platforms.map((p) => (
+            <div class="sx-node ma-card" data-platform={p.key} data-x={p.x} data-y={p.y} style={`left:${p.x}%;top:${p.y}%`}>
+              <div class="ma-top">
+                <span class="ma-logo" set:html={p.svg} />
+                <div>
+                  <b>{p.name}</b>
+                  <small data-status>Active</small>
+                </div>
+                <em data-roas>3.0x</em>
+              </div>
+              <div class="ma-bar"><i data-bar></i></div>
+              <div class="ma-nums"><span data-spend>$0</span><span data-cap>of $0</span></div>
+            </div>
+          ))
+        }
+      </div>
+
+      <Fragment slot="panel">
+        <div class="sx-phead">
+          <b>Today's ad spend</b>
+          <span>What the agent sees and what it did about it.</span>
+        </div>
+        <div class="sx-pbody">
+          <div class="ma-stats" aria-hidden="true">
+            <div><small>Spent today</small><b data-total>$0</b></div>
+            <div><small>Daily budget</small><b data-budget>$0</b></div>
+            <div><small>Return on spend</small><b data-blended>0x</b></div>
+          </div>
+          <div class="sx-label">Agent log</div>
+          <ol class="ma-log" data-log aria-hidden="true"></ol>
+          <div class="ma-ask sx-in" data-ask aria-hidden="true">
+            <b>Needs your approval</b>
+            <p>Raise YouTube by $200 a day? It is above your $150 limit for changes I can make alone.</p>
+            <div><span class="ma-yes" data-yes>Approve</span><span class="ma-no">Hold</span></div>
+          </div>
+        </div>
+        <div class="sx-pfoot">Scripted demo with sample figures.</div>
+      </Fragment>
+
+      <Fragment slot="legend">
+        {platforms.map((p) => <span><Fragment set:html={p.svg} />{p.name}</span>)}
+      </Fragment>
+    </SolutionShell>
+  </div>
+
+  <div class="container-page">
+    <p class="sr-only">
+      Animated demo: a marketing agent monitors spend on five ad platforms. It pauses two TikTok ad
+      sets whose cost per result jumped, moves budget from Facebook to Instagram, holds Google Ads
+      at its daily cap, and asks for approval before raising the YouTube budget.
+    </p>
+    <div class="mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+      {
+        points.map((p, i) => (
+          <div class="reveal">
+            <span class="block text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-3 font-display font-semibold text-[20px] tracking-tight">{p.title}</h3>
+            <p class="mt-2 text-[15px] body-secondary leading-[1.55]">{p.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { packet, prefersReducedMotion, wait, whileOnScreen } from '../lib/stage';
+
+  type P = { spend: number; cap: number; roas: number; status: string; tone: '' | 'warn' | 'good' | 'hold' };
+  const start = (): Record<string, P> => ({
+    facebook: { spend: 318, cap: 500, roas: 1.6, status: 'Active', tone: '' },
+    instagram: { spend: 286, cap: 400, roas: 4.1, status: 'Active', tone: '' },
+    tiktok: { spend: 402, cap: 600, roas: 2.4, status: 'Active', tone: '' },
+    googleads: { spend: 468, cap: 500, roas: 3.3, status: 'Active', tone: '' },
+    youtube: { spend: 164, cap: 300, roas: 3.8, status: 'Active', tone: '' },
+  });
+  const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  const AGENT: [number, number] = [50, 45];
+
+  document.querySelectorAll<HTMLElement>('[data-marketing]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const log = q('[data-log]');
+    const ask = q('[data-ask]');
+    const yes = q('[data-yes]');
+    const state = q('[data-state]');
+    const agentStatus = q('[data-agent-status]');
+    const cards = new Map<string, HTMLElement>();
+    root.querySelectorAll<HTMLElement>('[data-platform]').forEach((c) => cards.set(c.dataset.platform!, c));
+    const pos = (k: string): [number, number] => [Number(cards.get(k)!.dataset.x), Number(cards.get(k)!.dataset.y)];
+    let data = start();
+
+    const render = () => {
+      let total = 0, budget = 0, weighted = 0;
+      for (const [k, p] of Object.entries(data)) {
+        const c = cards.get(k)!;
+        c.querySelector('[data-spend]')!.textContent = money(p.spend);
+        c.querySelector('[data-cap]')!.textContent = 'of ' + money(p.cap);
+        c.querySelector('[data-roas]')!.textContent = p.roas.toFixed(1) + 'x';
+        c.querySelector('[data-status]')!.textContent = p.status;
+        (c.querySelector('[data-bar]') as HTMLElement).style.width = Math.min(100, (p.spend / p.cap) * 100) + '%';
+        c.dataset.tone = p.tone;
+        total += p.spend; budget += p.cap; weighted += p.spend * p.roas;
+      }
+      q('[data-total]').textContent = money(total);
+      q('[data-budget]').textContent = money(budget);
+      q('[data-blended]').textContent = (weighted / total).toFixed(1) + 'x';
+    };
+    const say = (text: string, tone = '') => {
+      const li = document.createElement('li');
+      li.className = 'sx-in ' + tone;
+      li.textContent = text;
+      log.appendChild(li);
+      requestAnimationFrame(() => li.classList.add('sx-on'));
+      log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
+    };
+    const hot = (k: string, on: boolean) => root.querySelector(`[data-link="${k}"]`)?.classList.toggle('sx-hot', on);
+    const tick = () => {
+      for (const p of Object.values(data)) {
+        if (p.tone === 'hold' || p.status.includes('paused')) continue;
+        p.spend = Math.min(p.cap, p.spend + 2 + Math.random() * 5);
+      }
+      render();
+    };
+
+    const steps = async (pause: (ms: number) => Promise<void>, instant: boolean) => {
+      const go = async (from: [number, number], to: [number, number], color: string) => {
+        if (!instant) await packet(stage, from, to, color);
+      };
+      say('Checked all five platforms. Spend is on pace for the day.');
+      await pause(1800);
+
+      state.textContent = 'TikTok cost per result is up 38%';
+      agentStatus.textContent = 'Looking at TikTok';
+      data.tiktok.tone = 'warn'; data.tiktok.status = 'Costs up 38%'; data.tiktok.roas = 1.4; render();
+      hot('tiktok', true);
+      await pause(1500);
+      await go(AGENT, pos('tiktok'), '#c2410c');
+      data.tiktok.status = '2 ad sets paused'; render();
+      say('Paused 2 TikTok ad sets that stopped converting.', 'ma-act');
+      hot('tiktok', false);
+      await pause(1700);
+
+      state.textContent = 'Moving budget to what is working';
+      agentStatus.textContent = 'Rebalancing budget';
+      hot('facebook', true); hot('instagram', true);
+      await go(pos('facebook'), AGENT, '#1f8a8a');
+      data.facebook.cap = 380; data.facebook.status = 'Budget lowered'; render();
+      await go(AGENT, pos('instagram'), '#1f8a8a');
+      data.instagram.cap = 520; data.instagram.status = 'Budget raised'; data.instagram.tone = 'good'; render();
+      say('Moved $120 a day from Facebook to Instagram, where each dollar is returning more.', 'ma-act');
+      hot('facebook', false); hot('instagram', false);
+      await pause(1900);
+
+      state.textContent = 'Google Ads reached its daily cap';
+      agentStatus.textContent = 'Holding Google Ads';
+      data.googleads.spend = 500; data.googleads.status = 'Cap reached'; data.googleads.tone = 'hold'; render();
+      hot('googleads', true);
+      say('Google Ads hit its $500 daily cap. Held there, as you set.');
+      await pause(1700);
+      hot('googleads', false);
+
+      state.textContent = 'Waiting for your approval';
+      agentStatus.textContent = 'Waiting for you';
+      ask.classList.add('sx-on');
+      hot('youtube', true);
+      await pause(2600);
+      yes.classList.add('ma-pressed');
+      await pause(500);
+      ask.classList.remove('sx-on');
+      await go(AGENT, pos('youtube'), '#059669');
+      data.youtube.cap = 500; data.youtube.status = 'Budget raised'; data.youtube.tone = 'good'; render();
+      say('You approved. YouTube raised by $200 a day.', 'ma-ok');
+      hot('youtube', false);
+      state.textContent = 'Monitoring 5 platforms';
+      agentStatus.textContent = 'Watching spend';
+    };
+
+    const reset = () => {
+      data = start();
+      log.innerHTML = '';
+      ask.classList.remove('sx-on');
+      yes.classList.remove('ma-pressed');
+      state.textContent = 'Monitoring 5 platforms';
+      agentStatus.textContent = 'Watching spend';
+      render();
+    };
+
+    reset();
+    if (prefersReducedMotion()) {
+      steps(async () => {}, true);
+      return;
+    }
+    const screen = whileOnScreen(root);
+    screen.observe(async () => {
+      setInterval(() => document.visibilityState === 'visible' && tick(), 900);
+      for (;;) {
+        reset();
+        await screen.pause(1200);
+        await steps(screen.pause, false);
+        await screen.pause(5000);
+        await wait(0);
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .ma-agent { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 148px; height: 148px; border-radius: 50%; background: #0a0a0a; color: #fff; box-shadow: 0 0 0 10px rgba(10, 10, 10, 0.05), 0 20px 44px -16px rgba(10, 10, 10, 0.5); }
+  .ma-agent svg { width: 24px; height: 24px; stroke: #fb923c; stroke-width: 1.8; display: block; }
+  .ma-agent b { font-size: 14px; font-weight: 600; margin-top: 6px; }
+  .ma-agent small { font-size: 11px; color: rgba(255, 255, 255, 0.7); margin-top: 2px; }
+
+  .ma-card { width: 208px; padding: 12px 13px; background: #fff; border: 1px solid rgba(10, 10, 10, 0.12); border-radius: 14px; box-shadow: 0 10px 26px -16px rgba(10, 10, 10, 0.4); transition: border-color 0.3s, box-shadow 0.3s; }
+  .ma-top { display: flex; align-items: center; gap: 10px; }
+  .ma-top > div { min-width: 0; flex: 1; }
+  .ma-top b { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .ma-top small { display: block; font-size: 11px; color: #6b6b6b; line-height: 1.3; }
+  .ma-top em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #f1f1ee; color: #27272a; font-variant-numeric: tabular-nums; }
+  .ma-logo { flex: 0 0 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(10, 10, 10, 0.1); display: grid; place-items: center; background: #fff; }
+  .ma-logo svg { width: 19px; height: 19px; display: block; }
+  .ma-bar { height: 6px; border-radius: 999px; background: #eeeeeb; margin-top: 11px; overflow: hidden; }
+  .ma-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: #0a0a0a; transition: width 0.8s ease, background 0.3s; }
+  .ma-nums { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ma-nums span:first-child { font-weight: 600; }
+  .ma-nums span:last-child { color: #6b6b6b; }
+  .ma-card[data-tone='warn'] { border-color: #c2410c; box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.14); }
+  .ma-card[data-tone='warn'] .ma-top small { color: #c2410c; font-weight: 600; }
+  .ma-card[data-tone='warn'] .ma-bar i { background: #c2410c; }
+  .ma-card[data-tone='warn'] .ma-top em { background: #ffedd5; color: #9a3412; }
+  .ma-card[data-tone='good'] { border-color: #059669; }
+  .ma-card[data-tone='good'] .ma-top small { color: #047857; font-weight: 600; }
+  .ma-card[data-tone='good'] .ma-bar i { background: #059669; }
+  .ma-card[data-tone='good'] .ma-top em { background: #d1fae5; color: #065f46; }
+  .ma-card[data-tone='hold'] .ma-bar i { background: #a1a1aa; }
+  .ma-card[data-tone='hold'] .ma-top small { color: #52525b; font-weight: 600; }
+
+  .ma-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ma-stats > div { border: 1px solid rgba(10, 10, 10, 0.1); border-radius: 12px; padding: 10px 12px; }
+  .ma-stats small { display: block; font-size: 11px; color: #6b6b6b; }
+  .ma-stats b { display: block; font-family: 'Inter Tight', Inter, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .ma-log { list-style: none; margin: 0; padding: 0; flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 7px; }
+  .ma-log li { position: relative; flex: none; border: 1px solid rgba(10, 10, 10, 0.1); border-radius: 11px; padding: 9px 12px 9px 28px; font-size: 13.5px; line-height: 1.4; color: #27272a; }
+  .ma-log li::before { content: ''; position: absolute; left: 12px; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: #a1a1aa; }
+  .ma-log li.ma-act::before { background: #c2410c; }
+  .ma-log li.ma-ok::before { background: #059669; }
+  .ma-ask { flex: none; border: 1px solid rgba(194, 65, 12, 0.35); background: #fff6ef; border-radius: 12px; padding: 12px 14px; }
+  .ma-ask:not(.sx-on) { display: none; }
+  .ma-ask b { font-size: 13.5px; font-weight: 600; }
+  .ma-ask p { margin: 3px 0 10px; font-size: 13.5px; line-height: 1.45; color: #27272a; }
+  .ma-ask div { display: flex; gap: 8px; }
+  .ma-ask span { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .ma-yes { background: #c2410c; color: #fff; box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.18); transition: transform 0.12s, background 0.2s; }
+  .ma-yes.ma-pressed { transform: scale(0.95); background: #059669; box-shadow: none; }
+  .ma-no { border: 1px solid rgba(10, 10, 10, 0.15); color: #57606a; }
+
+  @media (max-width: 1100px) {
+    .ma-card { width: 176px; padding: 10px 11px; }
+    .ma-agent { width: 124px; height: 124px; }
+    .ma-agent b { font-size: 12.5px; }
+  }
+  @media (max-width: 780px) {
+    .ma-card { width: 138px; padding: 8px 9px; }
+    .ma-top { gap: 7px; }
+    .ma-logo { flex-basis: 26px; height: 26px; border-radius: 8px; }
+    .ma-logo svg { width: 15px; height: 15px; }
+    .ma-top b { font-size: 12px; }
+    .ma-top small { font-size: 9.5px; }
+    .ma-top em { display: none; }
+    .ma-nums { font-size: 10.5px; }
+    .ma-agent { width: 96px; height: 96px; }
+    .ma-agent b { font-size: 11px; margin-top: 3px; }
+    .ma-agent small { display: none; }
+  }
+</style>

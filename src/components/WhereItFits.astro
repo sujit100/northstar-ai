@@ -1,0 +1,71 @@
+---
+// A row of tiles naming the parts of a business where AI agents tend to fit.
+import { lucideSvg } from '../lib/icon';
+
+const areas = [
+  { icon: 'Headset', name: 'Customer service' },
+  { icon: 'Megaphone', name: 'Marketing' },
+  { icon: 'Handshake', name: 'Sales' },
+  { icon: 'Settings', name: 'Operations' },
+  { icon: 'ReceiptText', name: 'Finance and admin' },
+  { icon: 'BookOpen', name: 'Company knowledge' },
+  { icon: 'CalendarCheck', name: 'Scheduling' },
+  { icon: 'ChartColumn', name: 'Reporting' },
+];
+---
+
+<section id="where" class="bg-[#F4F4F2] pb-16 md:pb-24" aria-labelledby="where-heading">
+  <div class="container-page">
+    <div class="reveal text-center">
+      <h2 id="where-heading" class="heading-display text-[34px] sm:text-[42px] md:text-[50px] tracking-tightest-3">
+        Where AI agents earn their place
+      </h2>
+      <p class="mt-4 mx-auto max-w-[58ch] text-[16.5px] md:text-[18px] body-secondary leading-[1.55]">
+        These are the areas of a business where agents most often pay their way.
+      </p>
+    </div>
+
+    <div class="mt-10 md:mt-12 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      {
+        areas.map((a) => (
+          <div class="reveal wf-tile">
+            <span set:html={lucideSvg(a.icon)} />
+            <p>{a.name}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .wf-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 128px;
+    padding: 18px 10px;
+    text-align: center;
+    background: #fff;
+    border-radius: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .wf-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px -24px rgba(10, 10, 10, 0.35);
+  }
+  .wf-tile :global(svg) {
+    width: 26px;
+    height: 26px;
+    stroke: #c2410c;
+    stroke-width: 1.7;
+  }
+  .wf-tile p {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    line-height: 1.2;
+  }
+</style>

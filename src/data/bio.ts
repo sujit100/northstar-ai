@@ -3,7 +3,7 @@ export const bio = {
   mission: [
     "AI is a generational technology. It will not stay inside the companies that invented it; it will change how every business works. Its true value is knowledge transformation: taking what a business already knows, in its documents, its conversations and its people's heads, and turning it into something everyone can use.",
     'That value only counts if everyone gets something out of it: the owner, the team doing the work, and the customer on the other end. Technology that helps a few people and confuses the rest has not done its job.',
-    "And AI is not relevant everywhere. Some problems need a better process, not a model. So my mission is to really understand where AI agents and frontier AI models fit a business's needs, and where they don't, before anything gets built. Sometimes the most useful answer I can give is “not here”.",
+    "Some problems need a better process, not a model. So my mission is to really understand where AI agents and frontier AI models fit a business's needs, and where they don't, before anything gets built. Sometimes the most useful answer I can give is “not here”.",
   ],
   previousWork: [
     {

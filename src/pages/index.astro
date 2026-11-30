@@ -3,32 +3,32 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import LogoMarquee from '../components/LogoMarquee.astro';
+import Credibility from '../components/Credibility.astro';
+import HowIWork from '../components/HowIWork.astro';
+import WhereItFits from '../components/WhereItFits.astro';
+import Values from '../components/Values.astro';
+import Stages from '../components/Stages.astro';
 import AgentExplainer from '../components/AgentExplainer.astro';
-import AgentTeam from '../components/AgentTeam.astro';
-import KnowledgeGlobe from '../components/KnowledgeGlobe.astro';
+import SolutionsTabs from '../components/SolutionsTabs.astro';
 import LeaderQuestions from '../components/LeaderQuestions.astro';
-import Services from '../components/Services.astro';
-import Engagement from '../components/Engagement.astro';
+import ClosingCta from '../components/ClosingCta.astro';
 import Footer from '../components/Footer.astro';
-import SectionDivider from '../components/SectionDivider.astro';
 ---
 
 <Layout>
   <Nav />
   <main>
     <Hero />
-    <SectionDivider />
     <LogoMarquee />
-    <SectionDivider />
+    <Credibility />
+    <HowIWork />
+    <WhereItFits />
+    <Values />
+    <Stages />
     <AgentExplainer />
-    <SectionDivider />
-    <AgentTeam />
-    <KnowledgeGlobe />
-    <Services />
-    <SectionDivider />
-    <Engagement />
-    <SectionDivider />
-    <LeaderQuestions />
+    <SolutionsTabs />
+    <div class="bg-white"><LeaderQuestions /></div>
+    <ClosingCta />
   </main>
   <Footer />
 </Layout>

@@ -1,0 +1,83 @@
+---
+// Dark "Northstar AI methodology" band: a short statement and seven numbered principles.
+const principles = [
+  'We start with the work, not the model',
+  "I tell you where AI doesn't fit, before you pay to find out",
+  'Your own knowledge sits at the center of every agent',
+  'You see it working on real examples before it goes live',
+  'Agents act only inside the limits you set',
+  'A person approves anything that matters',
+  'Everything is written down and handed over to you',
+];
+---
+
+<section id="approach" class="bg-[#F4F4F2] pb-16 md:pb-24" aria-labelledby="approach-heading">
+  <div class="container-page">
+    <div class="reveal hw-band">
+      <div class="max-w-[640px]">
+        <span class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#FB923C]">Northstar AI methodology</span>
+        <h2 id="approach-heading" class="mt-5 font-display font-semibold text-[34px] sm:text-[42px] md:text-[50px] leading-[1.03] tracking-tightest-3">
+          A method built around fit, not hype.
+        </h2>
+        <p class="mt-5 text-[16.5px] md:text-[17.5px] leading-[1.6] text-white/75">
+          Most AI projects fail on judgment, not technology. So I start by working out where AI
+          belongs in your business and where it doesn't, and only then build. What gets built does
+          real work, stays inside the rules you set, and is yours to run.
+        </p>
+      </div>
+
+      <ol class="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+        {
+          principles.map((p, i) => (
+            <li class="hw-item">
+              <span class="hw-no">{i + 1}</span>
+              <span class="font-display font-semibold text-[16.5px] md:text-[17.5px] leading-[1.25]">{p}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-9 flex justify-end">
+        <a href="/#stages" class="inline-flex items-center gap-3 rounded-full bg-accent pl-6 pr-2 h-[52px] text-[15px] font-semibold text-white transition-colors duration-200 ease-smooth hover:bg-white hover:text-text-primary">
+          See the seven stages
+          <span class="grid place-items-center w-9 h-9 rounded-full bg-white text-text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hw-band {
+    border-radius: 28px;
+    padding: 44px 28px 32px;
+    color: #fff;
+    background:
+      radial-gradient(ellipse 55% 70% at 100% 0%, rgba(194, 65, 12, 0.55), transparent 62%),
+      radial-gradient(ellipse 40% 50% at 0% 100%, rgba(194, 65, 12, 0.18), transparent 65%),
+      #0a0a0a;
+  }
+  .hw-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hw-no {
+    font-family: 'Inter Tight', sans-serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 34px;
+    line-height: 1;
+    color: #fb923c;
+    min-width: 26px;
+  }
+  @media (min-width: 768px) {
+    .hw-band { padding: 64px 60px 44px; }
+  }
+</style>

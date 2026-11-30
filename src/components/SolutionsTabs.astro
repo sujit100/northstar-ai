@@ -1,0 +1,114 @@
+---
+// One "Solutions" block with a tab for each interactive demo, so the page
+// shows one explorer at a time instead of four stacked sections. A demo only
+// starts playing once its tab is open. Links such as /#knowledge open the
+// matching tab.
+import AgentTeam from './AgentTeam.astro';
+import KnowledgeGlobe from './KnowledgeGlobe.astro';
+import MarketingAgent from './MarketingAgent.astro';
+import SupportAgent from './SupportAgent.astro';
+import { lucideSvg } from '../lib/icon';
+
+const tabs = [
+  { id: 'ai-teams', label: 'Multi-agent orchestration', icon: 'Workflow' },
+  { id: 'knowledge', label: 'Knowledge base', icon: 'BookOpen' },
+  { id: 'marketing-agent', label: 'Marketing agent', icon: 'Megaphone' },
+  { id: 'support-agent', label: 'Customer service agent', icon: 'Headset' },
+];
+---
+
+<div id="solutions" class="st bg-[#F4F4F2] pb-16 md:pb-24" data-solutions>
+  <div class="container-page">
+    <div class="reveal text-center">
+      <h2 class="heading-display text-[34px] sm:text-[42px] md:text-[50px] tracking-tightest-3">
+        Solutions you can watch working
+      </h2>
+      <p class="mt-4 mx-auto max-w-[58ch] text-[16.5px] md:text-[18px] body-secondary leading-[1.55]">
+        Four things I build, each shown as a live, scripted demo. Pick one to see the agents at work.
+      </p>
+    </div>
+
+    <div class="reveal st-tabs" role="tablist" aria-label="Solutions">
+      {
+        tabs.map((t, i) => (
+          <button type="button" role="tab" class="st-tab" data-tab={t.id} id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span set:html={lucideSvg(t.icon)} />
+            {t.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="st-panels">
+    <div class="st-panel" role="tabpanel" id="panel-ai-teams" aria-labelledby="tab-ai-teams" data-panel="ai-teams"><AgentTeam /></div>
+    <div class="st-panel" role="tabpanel" id="panel-knowledge" aria-labelledby="tab-knowledge" data-panel="knowledge" hidden><KnowledgeGlobe /></div>
+    <div class="st-panel" role="tabpanel" id="panel-marketing-agent" aria-labelledby="tab-marketing-agent" data-panel="marketing-agent" hidden><MarketingAgent /></div>
+    <div class="st-panel" role="tabpanel" id="panel-support-agent" aria-labelledby="tab-support-agent" data-panel="support-agent" hidden><SupportAgent /></div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-solutions]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const ids = tabs.map((t) => t.dataset.tab!);
+
+    const open = (id: string, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.panel !== id;
+        // Content inside a tab that was hidden never scrolled into view, so show it now.
+        if (!p.hidden) p.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      });
+      // Let canvas-based demos re-measure now that they have a size.
+      window.dispatchEvent(new Event('resize'));
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => {
+        open(t.dataset.tab!);
+        history.replaceState(null, '', '#' + t.dataset.tab);
+      });
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        open(next.dataset.tab!, true);
+      });
+    });
+
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (!ids.includes(id)) return;
+      open(id);
+      root.scrollIntoView({ block: 'start' });
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  });
+</script>
+
+<style is:global>
+  .st { scroll-margin-top: 72px; }
+  .st-tabs { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .st-tab { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px; border-radius: 999px; background: #fff; border: 1px solid rgba(10, 10, 10, 0.1); font-size: 14.5px; font-weight: 600; color: #27272a; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .st-tab svg { width: 17px; height: 17px; stroke: #c2410c; stroke-width: 1.9; display: block; }
+  .st-tab:hover { border-color: #0a0a0a; }
+  .st-tab[aria-selected='true'] { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+  .st-tab[aria-selected='true'] svg { stroke: #fb923c; }
+  .st-tab:focus-visible { outline: 2px solid #c2410c; outline-offset: 2px; }
+  /* Inside the tabs, each demo drops its own section spacing and background. */
+  .st-panels .section-pad { padding-top: 44px; padding-bottom: 0; }
+  .st-panels .sx-section, .st-panels .nv-section { background: transparent; border: 0; }
+  .st-panels section[id] { scroll-margin-top: 150px; }
+  @media (max-width: 640px) {
+    .st-tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin-left: -24px; margin-right: -24px; padding: 0 24px 4px; scrollbar-width: none; }
+    .st-tab { flex: none; height: 42px; padding: 0 14px; font-size: 13.5px; }
+  }
+</style>

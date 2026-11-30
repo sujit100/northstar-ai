@@ -1,0 +1,86 @@
+---
+// "How I build": seven stages, each tagged with who does the work, shown as a
+// dark band with the heading pinned on the left and the stages on the right.
+const stages = [
+  { name: 'Discover', who: 'Human + AI', text: 'I sit with the people who do the work. AI reads the documents, threads and exports alongside, and flags the gaps and contradictions between what is said and what is written down.' },
+  { name: 'Find the fit', who: 'Human + AI', text: 'Each workflow is weighed for whether AI belongs in it at all: the value, the risk, and whether the knowledge it needs exists. You get a short list of where to use agents, and where not to.' },
+  { name: 'Align', who: 'Human', text: 'You review and approve the plan: what the agent may do alone, what needs a person, and how success will be measured. Nothing is built before this.' },
+  { name: 'Build', who: 'Human + AI', text: 'Agents are built against the approved plan and connected to your tools, with their limits in place. You see working pieces as they come together, not status reports.' },
+  { name: 'Validate', who: 'Human + AI', text: 'The agent runs on real examples from your business. Every answer and action is checked against your rules before it reaches a customer.' },
+  { name: 'Launch', who: 'Human', text: 'A person watches it work live before it is switched on fully. Your team is trained, and how it works is written down.' },
+  { name: 'Improve', who: 'Human + AI', text: 'Results are reviewed against the measure we agreed. The agent is tuned, extended, or switched off where it is not earning its place.' },
+];
+---
+
+<section id="stages" class="st7 text-white" aria-labelledby="stages-heading">
+  <div class="container-page py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-28">
+        <span class="reveal block text-[12px] font-semibold uppercase tracking-[0.18em] text-[#FB923C]">How I build</span>
+        <h2 id="stages-heading" class="reveal mt-5 font-display font-semibold text-[34px] sm:text-[42px] md:text-[48px] leading-[1.05] tracking-tightest-3">
+          Seven stages, and you approve each one that matters.
+        </h2>
+        <p class="reveal mt-5 max-w-[44ch] text-[16.5px] md:text-[17.5px] leading-[1.6] text-white/75">
+          Every project follows the same path from first conversation to a working agent. AI does
+          a lot of the heavy lifting along the way, and a person signs off before each next step.
+        </p>
+        <a href="/book/" class="reveal mt-8 inline-flex items-center rounded-full bg-accent px-6 h-[52px] text-[15px] font-semibold text-white transition-colors duration-200 ease-smooth hover:bg-white hover:text-text-primary">
+          Start with a free consultation
+        </a>
+      </div>
+    </div>
+
+    <ol class="lg:col-span-7 flex flex-col gap-3">
+      {
+        stages.map((s, i) => (
+          <li class="reveal st7-card">
+            <div class="flex items-center gap-4">
+              <span class="st7-no">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="font-display font-semibold text-[22px] md:text-[24px] tracking-tight">{s.name}</h3>
+              <span class={`st7-who ${s.who === 'Human' ? 'st7-human' : ''}`}>{s.who}</span>
+            </div>
+            <p class="mt-3 md:pl-[52px] text-[15px] md:text-[15.5px] leading-[1.6] text-white/75">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .st7 {
+    scroll-margin-top: 64px;
+    background:
+      radial-gradient(ellipse 45% 55% at 0% 0%, rgba(194, 65, 12, 0.42), transparent 62%),
+      radial-gradient(ellipse 40% 50% at 100% 100%, rgba(194, 65, 12, 0.2), transparent 65%),
+      #0a0a0a;
+  }
+  .st7-card {
+    padding: 22px 24px 24px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .st7-no {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fb923c;
+    min-width: 36px;
+  }
+  .st7-who {
+    margin-left: auto;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(251, 146, 60, 0.55);
+    color: #fdba74;
+    white-space: nowrap;
+  }
+  .st7-who.st7-human {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+  }
+</style>

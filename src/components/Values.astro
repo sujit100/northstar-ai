@@ -1,0 +1,64 @@
+---
+// Four slightly tilted, colored cards: how Northstar gets you a good result.
+import { lucideSvg } from '../lib/icon';
+
+const values = [
+  { icon: 'Target', title: 'Fit before build', text: "I look for where AI earns its place in your business, and say so plainly where it doesn't.", bg: '#0a0a0a', tilt: -2 },
+  { icon: 'Users', title: 'Built for the whole team', text: 'Agents people actually use, shaped with the people who do the work, not handed down to them.', bg: '#9a3412', tilt: 1.5 },
+  { icon: 'MessagesSquare', title: 'Straight talk', text: 'Plain language about what the agent can do, what it cannot, and what it is allowed to touch.', bg: '#c2410c', tilt: -1.5 },
+  { icon: 'Compass', title: 'Your goals first', text: 'I start from what your business needs, not from a favorite tool or the newest model.', bg: '#ea580c', tilt: 2 },
+];
+---
+
+<section id="values" class="bg-[#F4F4F2] pb-20 md:pb-28 overflow-hidden" aria-labelledby="values-heading">
+  <div class="container-page">
+    <h2 id="values-heading" class="reveal text-center heading-display text-[34px] sm:text-[42px] md:text-[50px] tracking-tightest-3 max-w-[18ch] mx-auto">
+      How Northstar gets you the best result
+    </h2>
+
+    <div class="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0">
+      {
+        values.map((v) => (
+          <div class="reveal va-card" style={`--bg:${v.bg};--tilt:${v.tilt}deg`}>
+            <span class="va-ic" set:html={lucideSvg(v.icon)} />
+            <h3 class="mt-7 font-display font-semibold text-[23px] leading-[1.15] tracking-tight">{v.title}</h3>
+            <p class="mt-4 text-[15px] leading-[1.55] text-white/85">{v.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .va-card {
+    min-height: 300px;
+    padding: 34px 30px 36px;
+    border-radius: 26px;
+    color: #fff;
+    background: var(--bg);
+    box-shadow: 0 24px 50px -30px rgba(10, 10, 10, 0.6);
+  }
+  .va-ic :global(svg) {
+    width: 34px;
+    height: 34px;
+    stroke: #fff;
+    stroke-width: 1.5;
+  }
+  @media (min-width: 1024px) {
+    /* Reveal animates transform, so the tilt goes on once the card is visible. */
+    .va-card.is-visible {
+      transform: rotate(var(--tilt));
+    }
+    .va-card:nth-child(even) {
+      margin-top: 22px;
+    }
+    .va-card {
+      margin: 0 -4px;
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .va-card.is-visible:hover {
+      transform: rotate(0deg) translateY(-6px);
+    }
+  }
+</style>

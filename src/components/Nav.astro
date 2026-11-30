@@ -1,5 +1,9 @@
 ---
 import { navItems } from '../data/nav';
+
+// With no menu items the bar is just the brand and the call button, on every
+// screen size, and the phone menu button is left out.
+const hasMenu = navItems.length > 0;
 ---
 
 <header
@@ -88,7 +92,7 @@ import { navItems } from '../data/nav';
 
       <a
         href="/book/"
-        class="hidden md:inline-flex items-center gap-1.5 bg-accent text-white pl-4 pr-3 h-9 text-[13.5px] font-medium rounded-full transition-colors duration-200 ease-smooth hover:bg-white hover:text-text-primary"
+        class:list={[hasMenu ? 'hidden md:inline-flex' : 'inline-flex', 'items-center gap-1.5 whitespace-nowrap shrink-0 bg-accent text-white pl-4 pr-3 h-9 text-[13.5px] font-medium rounded-full transition-colors duration-200 ease-smooth hover:bg-white hover:text-text-primary']}
       >
         Book a Call
         <svg
@@ -106,6 +110,7 @@ import { navItems } from '../data/nav';
         </svg>
       </a>
 
+      {hasMenu && (
       <button
         type="button"
         data-mobile-toggle
@@ -117,6 +122,7 @@ import { navItems } from '../data/nav';
         <span class="block h-px w-5 bg-white transition-transform duration-300 ease-smooth"></span>
         <span class="block h-px w-5 bg-white transition-all duration-300 ease-smooth"></span>
       </button>
+      )}
     </nav>
   </div>
 </header>

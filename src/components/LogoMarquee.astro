@@ -32,26 +32,13 @@ const logos: Logo[] = [
 ];
 ---
 
-<section id="stack" class="section-pad" aria-labelledby="stack-heading">
+<section id="stack" class="py-10 md:py-12 border-b border-border-subtle bg-white" aria-labelledby="stack-heading">
   <div class="container-page">
-    <div class="reveal">
-      <span class="label-eyebrow">Tools &amp; models</span>
-    </div>
-
-    <h2
-      id="stack-heading"
-      class="reveal mt-6 md:mt-8 heading-display text-[36px] sm:text-[46px] md:text-[56px] lg:text-[60px] tracking-tightest-3 max-w-[24ch]"
-    >
-      Workflows and AI agents built with
-      <span class="text-accent">the latest models that matter.</span>
+    <h2 id="stack-heading" class="reveal text-center text-[13px] font-medium text-text-secondary">
+      Built with the models and tools that matter
     </h2>
 
-    <p class="reveal mt-6 md:mt-8 max-w-[60ch] text-[17px] md:text-[19px] body-secondary leading-[1.55]">
-      Models from OpenAI, Anthropic, Meta, and Hugging Face. Integration platforms
-      like n8n, Make, and Zapier. The right tool for each job, not the trendiest one.
-    </p>
-
-    <div class="reveal mt-12 md:mt-16 logo-marquee" aria-hidden="false">
+    <div class="reveal mt-7 logo-marquee" aria-hidden="false">
       <div class="logo-track">
         {
           logos.map((logo) => (

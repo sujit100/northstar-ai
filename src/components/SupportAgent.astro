@@ -1,0 +1,343 @@
+---
+// On-demand customer service agent demo: it listens to Gmail and text
+// messages, pulls context from the knowledge base and answers. Same explorer
+// frame as Northstar Knowledge. All messages are scripted sample data.
+import { lucideSvg } from '../lib/icon';
+import SolutionShell from './SolutionShell.astro';
+
+const GMAIL = '/knowledge/brands/gmail.svg';
+const SLACK = '/knowledge/brands/slack.svg';
+
+const channels = [
+  { key: 'gmail', name: 'Gmail', sub: 'support@ inbox', x: 15, y: 27 },
+  { key: 'text', name: 'Text messages', sub: 'Business number', x: 15, y: 73 },
+];
+const agent = { x: 45, y: 50 };
+
+// Knowledge base documents. `tile` picks the icon style used across the site.
+const docs = [
+  { key: 'orders', title: 'Order tracker', tile: 'xlsx', x: 72, y: 17 },
+  { key: 'delivery', title: 'Delivery FAQ', tile: 'docx', x: 90, y: 31 },
+  { key: 'returns', title: 'Returns policy', tile: 'pdf', x: 73, y: 45 },
+  { key: 'hours', title: 'Opening hours', tile: 'pdf', x: 90, y: 59 },
+  { key: 'updates', title: 'Team updates', tile: 'slack', x: 73, y: 73 },
+  { key: 'prices', title: 'Price list', tile: 'xlsx', x: 90, y: 87 },
+];
+
+const points = [
+  { title: 'Listens where customers write', text: 'Email and text messages are picked up the moment they arrive, day or night.' },
+  { title: 'Answers from your own knowledge', text: 'It looks up the order, the policy or the latest team update before it replies, and shows which sources it used.' },
+  { title: 'Hands off when it should', text: 'Anything unclear, sensitive or outside your rules goes to a person with the context attached.' },
+];
+---
+
+<section id="support-agent" class="section-pad sx-section" aria-labelledby="support-agent-heading">
+  <div class="container-page">
+    <div class="reveal">
+      <span class="label-eyebrow">On-demand customer service agent</span>
+    </div>
+
+    <h2
+      id="support-agent-heading"
+      class="reveal mt-6 md:mt-8 heading-display text-[36px] sm:text-[46px] md:text-[56px] lg:text-[60px] tracking-tightest-3 max-w-[20ch]"
+    >
+      Every customer answered, <span class="text-accent">with the right context.</span>
+    </h2>
+
+    <p class="reveal mt-6 md:mt-8 max-w-[62ch] text-[17px] md:text-[19px] body-secondary leading-[1.55]">
+      An AI agent that listens to your Gmail inbox and text messages, retrieves what it needs from
+      your knowledge base, and answers the customer in seconds.
+    </p>
+  </div>
+
+  <div data-support>
+    <SolutionShell name="NORTHSTAR AGENTS" mode="CUSTOMER SERVICE" note="Sample messages · No inbox connected">
+      <div slot="stage" class="sx-stage" data-stage aria-hidden="true">
+        <div class="sx-state"><i></i><span data-state>Listening on 2 channels</span></div>
+        <div class="sa-kb"><span>Knowledge base</span></div>
+        <svg class="sx-links" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {channels.map((c) => <line data-link={c.key} x1={c.x} y1={c.y} x2={agent.x} y2={agent.y} />)}
+          {docs.map((d) => <line data-link={d.key} x1={agent.x} y1={agent.y} x2={d.x} y2={d.y} />)}
+        </svg>
+
+        {
+          channels.map((c) => (
+            <div class="sx-node sa-channel" data-channel={c.key} data-x={c.x} data-y={c.y} style={`left:${c.x}%;top:${c.y}%`}>
+              <div class="sa-ctop">
+                <span class="sx-tile sx-light">
+                  {c.key === 'gmail' ? <img src={GMAIL} alt="" /> : <Fragment set:html={lucideSvg('MessageSquareText')} />}
+                </span>
+                <div><b>{c.name}</b><small>{c.sub}</small></div>
+                <i class="sa-live"></i>
+              </div>
+              <p class="sa-preview" data-preview></p>
+              <span class="sa-chip" data-chip></span>
+            </div>
+          ))
+        }
+
+        <div class="sx-node sa-agent" style={`left:${agent.x}%;top:${agent.y}%`}>
+          <span set:html={lucideSvg('Headset')} />
+          <b>Service agent</b>
+          <small data-agent-status>Listening</small>
+        </div>
+
+        {
+          docs.map((d) => (
+            <div class="sx-node sa-doc" data-doc={d.key} data-x={d.x} data-y={d.y} data-title={d.title} data-tile={d.tile} style={`left:${d.x}%;top:${d.y}%`}>
+              {d.tile === 'slack' ? (
+                <span class="sx-tile sx-light"><img src={SLACK} alt="" /></span>
+              ) : d.tile === 'pdf' ? (
+                <span class="sx-tile sx-sm" style="background:#e2231a">PDF</span>
+              ) : d.tile === 'xlsx' ? (
+                <span class="sx-tile" style="background:#107c41">X</span>
+              ) : (
+                <span class="sx-tile" style="background:#185abd">W</span>
+              )}
+              <small>{d.title}</small>
+            </div>
+          ))
+        }
+      </div>
+
+      <Fragment slot="panel">
+        <div class="sx-phead">
+          <b>Conversation</b>
+          <span>The question, the context retrieved, and the reply.</span>
+        </div>
+        <div class="sx-pbody" data-thread aria-hidden="true"></div>
+        <div class="sx-pfoot">Scripted demo with sample messages.</div>
+      </Fragment>
+
+      <Fragment slot="legend">
+        <span><img src={GMAIL} alt="" />Gmail</span>
+        <span><Fragment set:html={lucideSvg('MessageSquareText')} />Text messages</span>
+        <span><i style="background:#1f8a8a"></i>Context retrieved</span>
+        <span><i style="background:#c2410c"></i>Reply sent</span>
+      </Fragment>
+    </SolutionShell>
+  </div>
+
+  <div class="container-page">
+    <p class="sr-only">
+      Animated demo: a customer emails asking to change a delivery date. The service agent looks up
+      the order tracker and the delivery FAQ in the knowledge base and replies in under a minute. A
+      second customer texts about Saturday opening; the agent checks the opening hours and a team
+      update and replies.
+    </p>
+    <div class="mt-12 md:mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+      {
+        points.map((p, i) => (
+          <div class="reveal">
+            <span class="block text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-3 font-display font-semibold text-[20px] tracking-tight">{p.title}</h3>
+            <p class="mt-2 text-[15px] body-secondary leading-[1.55]">{p.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { packet, prefersReducedMotion, wait, whileOnScreen } from '../lib/stage';
+
+  const AGENT: [number, number] = [45, 50];
+  const scenarios = [
+    {
+      channel: 'gmail',
+      via: 'Email',
+      from: 'Dana Reyes',
+      question: 'My order #4821 arrives Friday but I am away. Can it come Monday instead?',
+      docs: ['orders', 'delivery'],
+      found: ['Order #4821 has not shipped yet', 'Delivery dates can be changed before dispatch'],
+      answer: 'Hi Dana, yes. Order #4821 has not shipped yet, so I have moved your delivery to Monday. A new confirmation is on its way to you.',
+      time: 'Replied in 42 seconds',
+    },
+    {
+      channel: 'text',
+      via: 'Text message',
+      from: '(206) 555-0142',
+      question: 'Are you open Saturday? Do I need an appointment?',
+      docs: ['hours', 'updates'],
+      found: ['Saturday hours are 9 am to 2 pm', 'Walk-ins are paused this month'],
+      answer: 'We are open Saturday from 9 am to 2 pm. Walk-ins are paused this month, so please book a slot and we will have you in and out quickly.',
+      time: 'Replied in 18 seconds',
+    },
+  ];
+
+  document.querySelectorAll<HTMLElement>('[data-support]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const thread = root.querySelector<HTMLElement>('[data-thread]')!;
+    const state = root.querySelector<HTMLElement>('[data-state]')!;
+    const agentStatus = root.querySelector<HTMLElement>('[data-agent-status]')!;
+    const agentNode = root.querySelector<HTMLElement>('.sa-agent')!;
+    const chans = new Map<string, HTMLElement>();
+    root.querySelectorAll<HTMLElement>('[data-channel]').forEach((c) => chans.set(c.dataset.channel!, c));
+    const docEls = new Map<string, HTMLElement>();
+    root.querySelectorAll<HTMLElement>('[data-doc]').forEach((d) => docEls.set(d.dataset.doc!, d));
+    const at = (el: HTMLElement): [number, number] => [Number(el.dataset.x), Number(el.dataset.y)];
+    const hot = (k: string, on: boolean) => root.querySelector(`[data-link="${k}"]`)?.classList.toggle('sx-hot', on);
+
+    const tileHtml = (doc: HTMLElement) => doc.querySelector('.sx-tile')!.outerHTML;
+    const add = (html: string) => {
+      const el = document.createElement('div');
+      el.className = 'sx-in';
+      el.innerHTML = html;
+      thread.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('sx-on'));
+      return el;
+    };
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+    const clearStage = () => {
+      chans.forEach((c) => {
+        c.classList.remove('sa-new', 'sa-replied');
+        c.querySelector('[data-preview]')!.textContent = '';
+        c.querySelector('[data-chip]')!.textContent = '';
+      });
+      docEls.forEach((d, k) => { d.classList.remove('sa-hit'); hot(k, false); });
+      agentNode.classList.remove('sa-busy');
+      agentStatus.textContent = 'Listening';
+      state.textContent = 'Listening on 2 channels';
+    };
+
+    const run = async (s: (typeof scenarios)[number], pause: (ms: number) => Promise<void>, instant: boolean) => {
+      const go = async (a: [number, number], b: [number, number], color: string) => { if (!instant) await packet(stage, a, b, color, 700); };
+      const chan = chans.get(s.channel)!;
+      thread.innerHTML = '';
+      clearStage();
+      await pause(900);
+
+      // 1. A message arrives
+      chan.classList.add('sa-new');
+      chan.querySelector('[data-preview]')!.textContent = s.question;
+      chan.querySelector('[data-chip]')!.textContent = 'New message';
+      state.textContent = `New ${s.via.toLowerCase()} from ${s.from}`;
+      add(`<div class="sx-label" style="margin-bottom:8px">${esc(s.via)} · ${esc(s.from)}</div><div class="sx-goal">${esc(s.question)}</div>`);
+      await pause(1300);
+      hot(s.channel, true);
+      await go(at(chan), AGENT, '#0a0a0a');
+      agentNode.classList.add('sa-busy');
+      agentStatus.textContent = 'Reading the question';
+      await pause(900);
+
+      // 2. Retrieve context from the knowledge base
+      state.textContent = 'Retrieving context from the knowledge base';
+      agentStatus.textContent = 'Checking the knowledge base';
+      const ctx = add(`<div class="sx-label" style="margin-bottom:8px">Context retrieved</div><div class="sa-sources"></div>`);
+      const list = ctx.querySelector('.sa-sources')!;
+      for (let i = 0; i < s.docs.length; i++) {
+        const d = docEls.get(s.docs[i])!;
+        hot(s.docs[i], true);
+        await go(AGENT, at(d), '#1f8a8a');
+        d.classList.add('sa-hit');
+        await go(at(d), AGENT, '#1f8a8a');
+        const row = document.createElement('div');
+        row.className = 'sa-source sx-in';
+        row.innerHTML = `${tileHtml(d)}<span><b>${esc(d.dataset.title!)}</b><small>${esc(s.found[i])}</small></span>`;
+        list.appendChild(row);
+        requestAnimationFrame(() => row.classList.add('sx-on'));
+        await pause(450);
+      }
+
+      // 3. Write and send the reply
+      state.textContent = 'Writing the reply';
+      agentStatus.textContent = 'Writing the reply';
+      const reply = add(`<div class="sx-label" style="margin-bottom:8px">Reply</div><div class="sa-reply"><p></p><span class="sa-sent"></span></div>`);
+      const p = reply.querySelector('p')!;
+      if (instant) p.textContent = s.answer;
+      else for (let c = 0; c <= s.answer.length; c += 3) { p.textContent = s.answer.slice(0, c); await wait(20); }
+      p.textContent = s.answer;
+      await go(AGENT, at(chan), '#c2410c');
+      chan.classList.remove('sa-new');
+      chan.classList.add('sa-replied');
+      chan.querySelector('[data-chip]')!.textContent = s.time;
+      reply.querySelector('.sa-sent')!.textContent = s.time + ' · ' + s.docs.length + ' sources used';
+      reply.querySelector('.sa-reply')!.classList.add('sa-done');
+      agentNode.classList.remove('sa-busy');
+      agentStatus.textContent = 'Reply sent';
+      state.textContent = s.time;
+      hot(s.channel, false);
+    };
+
+    if (prefersReducedMotion()) {
+      run(scenarios[0], async () => {}, true);
+      return;
+    }
+    const screen = whileOnScreen(root);
+    screen.observe(async () => {
+      for (let i = 0; ; i = (i + 1) % scenarios.length) {
+        await run(scenarios[i], screen.pause, false);
+        await screen.pause(4800);
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .sa-kb { position: absolute; left: 61%; right: 2.5%; top: 6%; bottom: 4%; border: 1.5px dashed rgba(100, 116, 139, 0.4); border-radius: 18px; background: rgba(255, 255, 255, 0.55); }
+  .sa-kb span { position: absolute; left: 14px; top: -9px; background: #fbfaf8; padding: 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6b6b; }
+
+  .sa-channel { width: 226px; padding: 12px 13px; background: #fff; border: 1px solid rgba(10, 10, 10, 0.12); border-radius: 14px; box-shadow: 0 10px 26px -16px rgba(10, 10, 10, 0.4); transition: border-color 0.3s, box-shadow 0.3s; }
+  .sa-ctop { display: flex; align-items: center; gap: 10px; }
+  .sa-ctop > div { flex: 1; min-width: 0; }
+  .sa-ctop b { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .sa-ctop small { display: block; font-size: 11px; color: #6b6b6b; }
+  .sa-ctop .sx-tile svg { stroke: #0a0a0a; stroke-width: 1.8; }
+  .sa-live { width: 8px; height: 8px; border-radius: 50%; background: #2f8f63; animation: sx-pulse 1.4s ease-in-out infinite; }
+  .sa-preview { margin: 0; font-size: 12px; line-height: 1.4; color: #3f3f46; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.45s, opacity 0.35s, margin 0.45s; }
+  .sa-chip { display: none; margin-top: 9px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+  .sa-new { border-color: #0a0a0a; box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.08); }
+  .sa-new .sa-preview, .sa-replied .sa-preview { max-height: 70px; opacity: 1; margin-top: 10px; }
+  .sa-new .sa-chip { display: inline-block; background: #0a0a0a; color: #fff; }
+  .sa-replied { border-color: #c2410c; }
+  .sa-replied .sa-chip { display: inline-block; background: #ffedd5; color: #9a3412; }
+
+  .sa-agent { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 138px; height: 138px; border-radius: 50%; background: #0a0a0a; color: #fff; box-shadow: 0 0 0 10px rgba(10, 10, 10, 0.05), 0 20px 44px -16px rgba(10, 10, 10, 0.5); transition: box-shadow 0.3s; }
+  .sa-agent svg { width: 24px; height: 24px; stroke: #fb923c; stroke-width: 1.8; display: block; }
+  .sa-agent b { font-size: 13.5px; font-weight: 600; margin-top: 6px; }
+  .sa-agent small { font-size: 10.5px; color: rgba(255, 255, 255, 0.72); margin-top: 2px; max-width: 110px; line-height: 1.25; }
+  .sa-busy { box-shadow: 0 0 0 10px rgba(31, 138, 138, 0.16), 0 20px 44px -16px rgba(10, 10, 10, 0.5); }
+
+  .sa-doc { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 96px; text-align: center; }
+  .sa-doc .sx-tile { flex: none; width: 38px; height: 38px; border-radius: 11px; font-size: 18px; box-shadow: 0 6px 16px -8px rgba(10, 10, 10, 0.45); transition: box-shadow 0.3s, transform 0.3s; }
+  .sa-doc .sx-tile.sx-sm { font-size: 11px; }
+  .sa-doc .sx-tile img { width: 22px; height: 22px; }
+  .sa-doc small { font-size: 11px; font-weight: 500; color: #4b5563; line-height: 1.2; transition: color 0.3s; }
+  .sa-hit .sx-tile { box-shadow: 0 0 0 3px #fbfaf8, 0 0 0 5.5px #1f8a8a, 0 8px 18px -8px rgba(10, 10, 10, 0.45); transform: scale(1.08); }
+  .sa-hit small { color: #136b6b; font-weight: 600; }
+
+  .sa-sources { display: flex; flex-direction: column; gap: 6px; }
+  .sa-source { display: flex; align-items: center; gap: 11px; border: 1px solid rgba(10, 10, 10, 0.1); border-radius: 11px; padding: 7px 10px; }
+  .sa-source b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+  .sa-source small { display: block; font-size: 12px; color: #6b6b6b; line-height: 1.3; }
+  .sa-reply { border: 1px solid rgba(194, 65, 12, 0.3); background: #fffaf6; border-radius: 14px; padding: 12px 14px; }
+  .sa-reply p { margin: 0; font-size: 14px; line-height: 1.5; color: #18181b; min-height: 3em; }
+  .sa-sent { display: none; margin-top: 9px; font-size: 12px; font-weight: 600; color: #9a3412; }
+  .sa-done .sa-sent { display: block; }
+
+  @media (max-width: 1100px) {
+    .sa-channel { width: 190px; padding: 10px 11px; }
+    .sa-agent { width: 118px; height: 118px; }
+    .sa-doc { width: 84px; }
+  }
+  @media (max-width: 780px) {
+    .sa-channel { width: 124px; padding: 8px; }
+    .sa-ctop { gap: 6px; }
+    .sa-ctop small, .sa-live { display: none; }
+    .sa-ctop b { font-size: 11.5px; }
+    .sa-preview { font-size: 10px; }
+    .sa-chip { font-size: 9.5px; padding: 2px 7px; }
+    .sa-agent { width: 84px; height: 84px; }
+    .sa-agent b { font-size: 10.5px; margin-top: 2px; }
+    .sa-agent small { display: none; }
+    .sa-agent svg { width: 18px; height: 18px; }
+    .sa-doc { width: 62px; }
+    .sa-doc .sx-tile { width: 30px; height: 30px; font-size: 14px; }
+    .sa-doc small { font-size: 9px; }
+    .sa-kb { left: 64%; }
+  }
+</style>
