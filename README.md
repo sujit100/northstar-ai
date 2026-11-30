@@ -14,16 +14,20 @@ Editorial, minimal aesthetic. Zero JavaScript shipped to the client outside of t
 
 ```
 src/
-  components/    One file per section (Nav, Hero, WhyMe, Services, HowItWorks, About, BookACall, Footer, SectionDivider)
-  data/          services.ts (six service cards) and bio.ts (about copy)
+  components/    One file per homepage section (Hero, Credibility, HowIWork, WhereItFits, Values,
+                 Stages, AgentExplainer, SolutionsTabs, LeaderQuestions, ClosingCta) plus Nav, Footer,
+                 CookieConsent and the interactive demos (AgentTeam, KnowledgeGlobe, MarketingAgent,
+                 SupportAgent, AgentDemo) that share SolutionShell
+  data/          bio.ts (About copy), speaking.ts (engagements), nav.ts, analytics.ts
   layouts/       Layout.astro — global head, fonts, reveal-on-scroll script
-  lib/           icon.ts — reads lucide-static SVGs at build time
-  pages/         index.astro — the single page that imports all sections in order
+  lib/           icon.ts (lucide icons at build time), stage.ts (demo animation helpers)
+  pages/         index, about, book, quick-brief, insights/ai-for-smbs
   styles/        global.css — Tailwind layers, component classes, animations
-public/          Static assets (favicon)
+public/          Static assets: logos, knowledge explorer scripts, speaking images, hero video
+design/mockups/  Design explorations; not part of the built site
 ```
 
-To edit copy: open `src/data/services.ts` or `src/data/bio.ts`, or the section component itself.
+To edit copy: open the section component itself, or `src/data/bio.ts` for the About page.
 
 ## Local development
 

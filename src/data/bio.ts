@@ -28,10 +28,4 @@ export const bio = {
   headshot: '/sujit-mohanty-headshot.jpg',
   linkedinUrl: 'https://www.linkedin.com/in/sujitkmohanty/',
   linkedinLabel: 'View on LinkedIn',
-  // Save the LinkedIn profile photo at public/sujit-mohanty.jpg.
-  // While the file is missing the <img> will 404 — the initial-avatar fallback only
-  // shows when this string is empty. Set to '' to revert to the "S" placeholder.
-  photo: '/sujit-mohanty.jpg',
-  initial: 'S',
-  headline: 'Helping businesses find where AI truly fits · ex-TikTok, ex-Amazon',
 };
